@@ -1,0 +1,29 @@
+{
+  "name": "seeberg-desktop",
+  "version": "0.20.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build && node scripts/studio.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "tauri": "tauri",
+    "prepare-app": "node scripts/icon.mjs && node scripts/stage.mjs && npm run build",
+    "windows": "cd .. && desktop\\\\node_modules\\\\.bin\\\\tauri.cmd build --ci --bundles nsis"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "6.0.1",
+    "@fontsource-variable/newsreader": "6.0.2",
+    "@tauri-apps/api": "2.13.0",
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "@tauri-apps/cli": "2.13.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

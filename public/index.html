@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seeberg Terminal · Övningshandel</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/workspace.css" />
+    <link rel="stylesheet" href="/evidence.css" />
+    <script type="module" src="/ui.mjs"></script>
+  </head>
+  <body class="overview">
+    <header>
+      <div class="brand">
+        <img src="/logo.svg" alt="" width="29" /><span
+          >Seeberg<span class="terminal"> Terminal</span></span
+        >
+      </div>
+
+      <button id="search" data-do="search" aria-label="Sök instrument">
+        <i class="icon" style="--i: url(/icons/search.svg)"></i><span>Sök aktie eller funktion</span
+        ><kbd>Ctrl K</kbd>
+      </button>
+      <div class="tools" id="tools"></div>
+    </header>
+    <aside id="rail">
+      <a class="monogram" href="/produkt" aria-label="Om Seeberg Terminal"
+        ><img width="34" src="/logo.svg" alt=""
+      /></a>
+      <nav id="nav" aria-label="Huvudmeny"></nav>
+    </aside>
+    <main id="desk" aria-label="Översikt"></main>
+    <section id="summary"></section>
+    <main id="main">
+      <aside aria-label="Aktielista" class="card" id="watch"></aside>
+      <article aria-label="Valt instrument" class="card" id="focus"></article>
+      <section aria-label="Order och analys" class="card" id="side"></section>
+      <section aria-label="Konton och aktivitet" class="card" id="bottom"></section>
+    </main>
+    <footer>
+      <span id="status">Ansluter till lokal server …</span
+      ><span>Syntetiska kurser · Inga bankorder</span>
+    </footer>
+    <dialog id="modal" aria-labelledby="modal-heading"></dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

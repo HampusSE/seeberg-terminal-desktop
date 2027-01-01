@@ -1,0 +1,124 @@
+.i-paper-summary tbody tr:first-child {
+  background: var(--selected);
+  font-weight: 620;
+}
+.i-paper-summary .i-foot p + p {
+  margin-top: 5px;
+}
+.i-paper-summary td:first-child small {
+  color: var(--gold);
+}
+.i-paper-summary .i-scroll td .i-name {
+  min-height: 22px;
+}
+.i-plan input {
+  width: 105px;
+}
+.i-config {
+  display: flex;
+  gap: 14px;
+  padding: 12px var(--inset);
+  align-items: end;
+  flex-wrap: wrap;
+}
+.i-config .cost-inputs {
+  flex: 1;
+  min-width: 450px;
+}
+.i-player {
+  padding: 14px var(--inset);
+}
+.i-transport {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.i-playtime {
+  flex: 1;
+  white-space: nowrap;
+}
+.i-playtime strong {
+  font-size: 19px;
+  letter-spacing: -0.7px;
+}
+.i-transport .i-actions button {
+  width: 34px;
+  height: 34px;
+  border-radius: 5px;
+}
+.i-track {
+  position: relative;
+  height: 26px;
+  margin: 6px 6px 10px;
+}
+.i-track input[type="range"] {
+  width: calc(100% + 12px);
+  height: 22px;
+  margin: 0 -6px;
+  cursor: pointer;
+  accent-color: var(--blue);
+}
+.i-track i {
+  position: absolute;
+  bottom: 0;
+  height: 5px;
+  width: 2px;
+  pointer-events: none;
+  background: var(--muted);
+}
+.i-track i[data-kind="gap"] {
+  background: var(--gold);
+}
+.i-track i[data-kind="buy"] {
+  height: 9px;
+  background: var(--green);
+}
+.i-track i[data-kind="sell"] {
+  height: 9px;
+  background: var(--red);
+}
+.i-replay-log {
+  max-height: 490px;
+  overflow: auto;
+}
+.i-logitem {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 13px;
+  align-items: start;
+  padding: 11px var(--inset);
+  border-top: 1px solid var(--soft);
+}
+.i-logitem > button {
+  color: var(--blue);
+  font-weight: 550;
+  justify-content: start;
+  padding: 1px 0;
+}
+.i-logitem > div {
+  display: grid;
+  gap: 3px;
+  line-height: 1.45;
+}
+.i-logitem span small {
+  display: block;
+}
+.i-config .i-filter {
+  flex: 1;
+  min-width: 450px;
+}
+.i-config .i-filter label {
+  flex: 1;
+}
+@container (max-width:990px) {
+  .i-config .i-filter,
+  .i-config .cost-inputs {
+    min-width: 100%;
+  }
+  .i-config .i-filter > svg {
+    display: none;
+  }
+  .i-config .i-filter label {
+    flex-basis: 0%;
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "INVE B",
+    "name": "Investor B",
+    "book": "5247",
+    "sector": "Investmentbolag"
+  },
+  {
+    "id": "VOLV B",
+    "name": "Volvo B",
+    "book": "5269",
+    "sector": "Industri"
+  },
+  {
+    "id": "ATCO A",
+    "name": "Atlas Copco A",
+    "book": "5234",
+    "sector": "Industri"
+  },
+  {
+    "id": "SEB A",
+    "name": "SEB A",
+    "book": "5255",
+    "sector": "Bank"
+  },
+  {
+    "id": "ERIC B",
+    "name": "Ericsson B",
+    "book": "5240",
+    "sector": "Telekom"
+  },
+  {
+    "id": "SAAB B",
+    "name": "Saab B",
+    "book": "5401",
+    "sector": "Försvar"
+  },
+  {
+    "id": "HM B",
+    "name": "H&M B",
+    "book": "5364",
+    "sector": "Konsument"
+  },
+  {
+    "id": "EVO",
+    "name": "Evolution",
+    "book": "549768",
+    "sector": "Spel"
+  },
+  {
+    "id": "SAND",
+    "name": "Sandvik",
+    "book": "5471",
+    "sector": "Industri"
+  },
+  {
+    "id": "AZN",
+    "name": "AstraZeneca",
+    "book": "5431",
+    "sector": "Hälsa"
+  }
+]

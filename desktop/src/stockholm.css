@@ -1,0 +1,337 @@
+.stage main.stockholm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 18px 12px;
+  overflow: auto;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.exchange-bar,
+.exchange-sub {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.exchange-bar h1 {
+  font-size: 23px;
+  margin: 0 6px 0 0;
+  letter-spacing: -0.7px;
+}
+.exchange-bar .outline,
+.exchange-bar select {
+  font-size: 13px;
+  height: 34px;
+}
+.exchange-bar select {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0 10px;
+}
+.exchange-state,
+.exchange-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+.exchange-state {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.exchange-bar svg {
+  width: 15px;
+  height: 15px;
+}
+.exchange-sub {
+  gap: 15px;
+}
+.breadth-line {
+  display: flex;
+  width: 110px;
+  height: 4px;
+  background: var(--red);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.breadth-line i {
+  background: var(--green);
+}
+.ranks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  flex-shrink: 0;
+}
+.stockholm .rank {
+  min-height: 125px;
+  padding: 10px 12px;
+  overflow: hidden;
+}
+.rank h3 {
+  margin: 0 6px 5px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  align-items: center;
+}
+.rank h3 small {
+  font-weight: 450;
+  font-size: 11px;
+  color: var(--muted);
+}
+.rank button {
+  width: 100%;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  padding: 5px 6px;
+  min-height: 27px;
+}
+.rank button span,
+.equity-list td button {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rank b {
+  font-size: 13px;
+  flex-shrink: 0;
+  font-weight: 550;
+}
+.stage .equity-list {
+  flex: 1;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.equity-list .minor {
+  height: 52px;
+  padding: 0 17px;
+}
+.equity-list h3 small {
+  margin-left: 7px;
+}
+.equity-list .search {
+  width: 270px;
+  height: 32px;
+}
+.equity-list p {
+  padding: 8px 18px;
+  font-size: 13px;
+}
+.equity-scroll {
+  overflow: auto;
+  flex: 1;
+}
+.equity-scroll th {
+  position: sticky;
+  top: 0;
+  padding: 0;
+  background: var(--raised);
+  z-index: 2;
+}
+.equity-scroll th button {
+  width: 100%;
+  height: 34px;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--sub);
+  justify-content: flex-end;
+  padding: 0 12px;
+}
+.equity-scroll th button svg {
+  width: 13px;
+  display: inline;
+  margin: 0;
+}
+.equity-scroll th[aria-sort]:not([aria-sort="none"]) button {
+  color: var(--blue);
+}
+.equity-scroll td {
+  padding: 7px 12px;
+  text-align: right;
+  font-size: 13px;
+  white-space: nowrap;
+  line-height: 1.28;
+}
+.equity-scroll th:first-child,
+.equity-scroll td:first-child {
+  position: sticky;
+  left: 0;
+  padding-left: 17px;
+  text-align: left;
+  min-width: 205px;
+}
+.equity-scroll th:first-child {
+  z-index: 3;
+}
+.equity-scroll td:first-child {
+  background: var(--panel);
+}
+.equity-scroll tr:hover td:first-child {
+  background: var(--hover);
+}
+.equity-scroll td button,
+.equity-scroll th:first-child button {
+  padding-left: 0;
+  justify-content: flex-start;
+}
+.equity-scroll td button {
+  max-width: 230px;
+  padding: 0;
+  display: block;
+  font-size: 13.5px;
+  font-weight: 550;
+}
+.equity-scroll td button:hover {
+  color: var(--blue);
+}
+.equity-scroll td small {
+  font-size: 10px;
+  color: var(--muted);
+}
+.equity-scroll td:first-child small {
+  display: block;
+  margin-top: 1px;
+}
+@container (max-width:1000px) {
+  .exchange-bar {
+    gap: 6px;
+  }
+  .exchange-bar h1 {
+    display: none;
+  }
+  .exchange-state {
+    font-size: 11px;
+  }
+  .stockholm .rank {
+    padding: 8px;
+  }
+  .stage main.stockholm {
+    padding: 10px;
+  }
+  .exchange-bar .outline {
+    font-size: 12px;
+  }
+}
+.equity-scroll {
+  overflow-anchor: none;
+  scroll-padding-top: 40px;
+}
+.equity-scroll table {
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  width: 100%;
+}
+.equity-scroll tbody td {
+  padding-block: 5px;
+  border-block-end: 1px solid var(--soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.equity-scroll .equity-gap {
+  visibility: hidden;
+}
+.equity-scroll .equity-gap td {
+  padding: 0;
+  border: 0;
+  position: static;
+  background: none;
+}
+.equity-scroll .listed-name > div {
+  min-width: 0;
+}
+.equity-scroll .listed-name > div > * {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.equity-scroll td button.pin-stock {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.equity-scroll th button {
+  padding-inline: 8px;
+}
+.equity-scroll td:not(:first-child) {
+  padding-inline: 8px;
+}
+@container (max-width:1010px) {
+  .exchange-sub {
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .breadth-line {
+    display: none;
+  }
+}
+.equity-mode {
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 5px;
+  background: var(--base);
+  border: 1px solid var(--line);
+  margin-left: auto;
+  margin-right: 15px;
+}
+.equity-mode button {
+  margin: 0;
+  font-size: 12px;
+  padding: 5px 10px;
+  color: var(--sub);
+  font-weight: 550;
+}
+.equity-mode button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--raised);
+  border-radius: 3px;
+  box-shadow: 0 1px 3px #0001;
+}
+@container (max-width:1010px) {
+  .equity-list .search {
+    width: 205px;
+  }
+  .equity-mode button {
+    padding-inline: 7px;
+  }
+  .equity-list .minor h3 {
+    font-size: 14px;
+  }
+}
+
+.exchange-start {
+  max-width: 480px;
+  text-align: center;
+  margin: auto;
+  padding: 24px;
+}
+.exchange-start > svg.lucide {
+  color: var(--blue);
+  width: 34px;
+  height: 34px;
+}
+.exchange-start h1 {
+  font-weight: 550;
+  letter-spacing: -0.04em;
+  font-size: 26px;
+  margin: 12px 0;
+}
+.exchange-start p {
+  line-height: 1.55;
+  color: var(--sub);
+  margin: 0 0 20px;
+}
+.exchange-start button {
+  margin: 4px;
+}

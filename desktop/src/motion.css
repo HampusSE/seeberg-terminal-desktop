@@ -1,0 +1,56 @@
+@keyframes desk-enter {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes desk-layer {
+  from {
+    opacity: 0.35;
+    translate: 0 3px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage > main:not([hidden]):not(.bankdesk),
+  .stage > iframe:not([hidden]),
+  .out-panel,
+  .out-title {
+    animation: desk-enter 120ms ease-out;
+  }
+  dialog[open]:not(.bankwindow),
+  .studio .turn:last-child,
+  .kit-list details[open] > div {
+    animation: desk-layer 130ms cubic-bezier(0.22, 0.7, 0.25, 1);
+  }
+  .shell button,
+  .shell select,
+  .shell input,
+  .shell textarea,
+  .shell .composer,
+  .shell tr,
+  .shell .kit-list summary {
+    transition-property: background-color, border-color, color, box-shadow;
+    transition-duration: 95ms;
+    transition-timing-function: ease-out;
+  }
+  .shell button:active {
+    transition-duration: 25ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell *,
+  .shell *::before,
+  .shell *::after,
+  dialog,
+  dialog * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

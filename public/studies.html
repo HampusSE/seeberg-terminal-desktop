@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Studier · Seeberg Terminal</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/ideas.css" />
+    <link rel="stylesheet" href="/watch.css" />
+    <link rel="stylesheet" href="/studies.css" />
+    <script type="module" src="/studies.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap between">
+        <a href="/" class="brand"
+          ><img src="/logo.svg" width="31" alt="" />Seeberg <span>Terminal</span></a
+        >
+        <div class="group">
+          <a class="back" href="/bevakning">Bevakning</a><a class="back" href="/">Översikt</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="title between">
+        <div>
+          <small>STOCKHOLM / ANALYS</small>
+          <h1>Studier</h1>
+        </div>
+        <a href="/bevakning#trial">Historiskt test →</a>
+      </div>
+      <nav aria-label="Studier">
+        <button data-tab="bredd">Marknadsläge</button><button data-tab="historik">Arkiv</button
+        ><button data-tab="rapporter">Rapportutfall</button
+        ><button data-tab="agare">Ägare och FI</button><button data-tab="modell">Momentum · 03</button
+        ><button data-tab="avslut">Simulerade avslut</button>
+      </nav>
+      <div role="status" id="status"></div>
+      <div id="content"></div>
+      <footer>Enbart simulering · Inga bankorder · Historiska uppgifter kan ändras</footer>
+    </main>
+  </body>
+</html>

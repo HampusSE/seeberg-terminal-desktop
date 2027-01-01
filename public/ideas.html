@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Idéer · Seeberg Terminal</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/ideas.css" />
+    <script type="module" src="/ideas.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap between">
+        <a href="/" class="brand"
+          ><img src="/logo.svg" width="31" alt="" />Seeberg <span>Terminal</span></a
+        >
+        <div>
+          <a href="/bevakning" class="back">Bevakning</a> &nbsp;
+          <a href="/" class="back">Översikt</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="title between">
+        <div>
+          <small id="date">STOCKHOLM</small>
+          <h1>Idéer</h1>
+        </div>
+        <button data-go="new" class="primary" disabled>＋ Ny idé</button>
+      </div>
+      <nav aria-label="Idéer">
+        <button data-go="blind">Blindtest</button><button data-go="market">Urval</button>
+        <button data-go="journal">Idéjournal</button><button data-go="results">Resultat</button>
+      </nav>
+      <div id="status" role="status"></div>
+      <div id="content"></div>
+      <footer class="between">
+        <span>Lokal simulering · Inga order skickas</span><span id="linked"></span>
+      </footer>
+    </main>
+    <dialog aria-labelledby="create">
+      <form id="idea" autocomplete="off">
+        <div class="between">
+          <h2 id="create">Ny idé</h2>
+          <button type="button" class="plain" data-go="cancel" aria-label="Stäng">✕</button>
+        </div>
+        <div class="pair">
+          <label>Bolag<select name="id" required></select></label>
+          <label
+            >Horisont<select name="horizon">
+              <option value="5">5 börsdagar</option>
+              <option value="20">20 börsdagar</option>
+              <option value="60">60 börsdagar</option>
+            </select></label
+          >
+        </div>
+        <p id="plan"></p>
+        <label
+          >Vad tror du händer och varför?<textarea
+            name="thesis"
+            placeholder="Vilken förändring har marknaden missat?"
+            required
+            minlength="3"
+            maxlength="800"
+          ></textarea>
+        </label>
+        <label
+          >Vad skulle få dig att ändra dig?<textarea
+            name="against"
+            placeholder="En uppgift som går att kontrollera, gärna med en gräns."
+            required
+            minlength="3"
+            maxlength="800"
+          ></textarea>
+        </label>
+        <label
+          >Underlag<textarea
+            name="source"
+            placeholder="Utgivare, publiceringsdatum och direktlänk eller sida."
+            required
+            minlength="3"
+            maxlength="3500"
+          ></textarea>
+        </label>
+        <div class="triple">
+          <label
+            >Kassa, kr<input
+              name="budget"
+              type="number"
+              min="100"
+              max="1000000"
+              value="10000"
+              required
+          /></label>
+          <label
+            >Courtage, kr<input
+              name="fee"
+              type="number"
+              min="0"
+              max="10000"
+              step="0.01"
+              value="1"
+              required
+          /></label>
+          <label
+            >Prispåslag, bp<input name="bps" type="number" min="0" max="1000" value="5" required
+          /></label>
+        </div>
+        <p>
+          Båda kostnaderna tas ut vid både köp och sälj. 5 baspunkter motsvarar 0,05 %. Ange egna
+          antaganden.
+        </p>
+        <h3>Sannolikhet att slå kontanter efter kostnader</h3>
+        <div class="pair">
+          <label
+            >Din prognos, %<input
+              type="number"
+              name="prob"
+              required
+              min="0"
+              max="100"
+              placeholder="0–100"
+          /></label>
+          <label
+            >AI, % (valfritt)<input
+              type="number"
+              name="ai"
+              min="0"
+              max="100"
+              placeholder="Ange manuellt"
+          /></label>
+        </div>
+        <details id="scenario">
+          <summary>Vad krävs för att gå jämnt upp? <small>Valfritt</small></summary>
+          <p>
+            Anta två möjliga slutkurser. Använd din egen sannolikhet ovan för den högre kursen. Dina
+            antaganden sparas med idén och påverkar inte facit.
+          </p>
+          <div class="triple">
+            <label
+              >Ingång, kr<input
+                name="entry"
+                type="number"
+                step="0.01"
+                min="0.01"
+                max="1000000"
+                placeholder="100"
+            /></label>
+            <label
+              >Högre, kr<input
+                name="high"
+                type="number"
+                step="0.01"
+                min="0.01"
+                max="1000000"
+                placeholder="102"
+            /></label>
+            <label
+              >Lägre, kr<input
+                name="low"
+                type="number"
+                step="0.01"
+                min="0.01"
+                max="1000000"
+                placeholder="96"
+            /></label>
+          </div>
+          <div id="measure" aria-live="polite"></div>
+          <button type="button" class="link" data-go="clear">Rensa räkneprovet</button>
+        </details>
+        <label
+          >Ditt beslut<select name="choice" required>
+            <option value="">Välj ett alternativ</option>
+            <option value="buy">Köp i simuleringen</option>
+            <option value="cash">Behåll kassan</option>
+          </select></label
+        >
+        <p>
+          Idén låses lokalt utan redigeringsmöjlighet i appen. Skriv inga kontouppgifter. Inget
+          skickas till AI.
+        </p>
+        <div id="problem" role="alert"></div>
+        <button type="submit" class="primary full">Lås idén</button>
+      </form>
+    </dialog>
+  </body>
+</html>

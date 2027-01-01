@@ -1,0 +1,380 @@
+.active-desk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: 10px;
+  overflow: auto;
+  line-height: 1.45;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.active-top,
+.atitle,
+.atitle h2,
+.keyline,
+.aswitch,
+.anumber,
+.anote,
+.counter,
+.acontrol > small,
+.warn[role="status"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.active-top {
+  padding: 5px 5px 4px;
+  flex-shrink: 0;
+  gap: 12px;
+}
+.active-top > svg,
+.atitle svg,
+.anote svg {
+  color: var(--blue);
+}
+.active-top h1 {
+  font-size: 20px;
+  letter-spacing: -0.6px;
+  margin: 0 6px 0 0;
+}
+.active-desk button {
+  font-family: inherit;
+}
+.active-desk select,
+.active-desk input {
+  width: 100%;
+  height: 34px;
+  background: var(--base);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0 9px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 520;
+  min-width: 0;
+}
+.active-top select {
+  width: 172px;
+}
+.agrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(315px, 29cqw, 393px);
+  gap: 10px;
+  align-items: start;
+  flex: 1;
+}
+.acol,
+.asession {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.apanel {
+  padding: clamp(15px, 1.48cqw, 24px);
+  overflow: visible;
+}
+.atitle {
+  justify-content: space-between;
+}
+.atitle h2 {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+.apanel h3 {
+  margin: 5px 0;
+  font-size: 15px;
+  letter-spacing: -0.2px;
+  font-weight: 590;
+}
+.apanel p,
+.anote {
+  margin: 9px 0;
+  color: var(--sub);
+  line-height: 1.52;
+  font-size: 12px;
+}
+.apanel small,
+.anote,
+.atime {
+  font-size: 12px;
+  color: var(--muted);
+}
+.anumber {
+  gap: 14px;
+}
+.anumber b {
+  font-size: clamp(21px, 2.1cqw, 31px);
+  letter-spacing: -1px;
+  font-weight: 620;
+}
+.anumber span,
+.atime {
+  font-size: 12px;
+  font-weight: 600;
+}
+.aswitch {
+  padding: 3px;
+  background: var(--bg);
+  border-radius: 6px;
+  gap: 2px;
+  border: 1px solid var(--line);
+}
+.aswitch button {
+  color: var(--muted);
+  height: 28px;
+  flex: 1;
+  padding: 0 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.aswitch button[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--selected);
+}
+.aswitch button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.empty-chart {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 229px;
+}
+.price-curve {
+  margin-top: 12px;
+  outline-offset: 3px;
+}
+.keyline {
+  color: var(--muted);
+  font-size: 12px;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+.keyline b {
+  font-weight: 550;
+  color: var(--sub);
+}
+.keyline span:before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 2px;
+  background: var(--blue);
+  margin: 0 5px 3px 0;
+}
+.keyline span:nth-child(3):before {
+  background: var(--green);
+}
+.keyline span:nth-child(4):before {
+  background: var(--gold);
+}
+.price-curve svg {
+  display: block;
+  width: 100%;
+  height: clamp(189px, 27vh, 360px);
+  cursor: crosshair;
+  overflow: visible;
+}
+.price-curve text {
+  font-size: 12px;
+  font-family: inherit;
+  fill: var(--muted);
+}
+.price-curve path {
+  vector-effect: non-scaling-stroke;
+}
+.measures {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 16px 0;
+  gap: 12px;
+}
+.piece {
+  min-width: 0;
+  padding: 2px 0;
+}
+.piece + .piece {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(9px, 1.18cqw, 20px);
+}
+.piece small {
+  display: block;
+  line-height: 1.4;
+}
+.piece strong {
+  font-size: clamp(15px, 1.42cqw, 22px);
+  font-weight: 610;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+  display: block;
+  margin: 4px 0 1px;
+}
+.acomment {
+  border-top: 1px solid var(--line);
+  padding: 14px 0 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.acomment p {
+  margin: 3px 0;
+}
+.apanel details {
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+  padding-top: 11px;
+}
+.apanel summary {
+  color: var(--sub);
+  font-size: 12px;
+  cursor: pointer;
+}
+.apanel details p {
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+.acontrol,
+.calc {
+  display: grid;
+  gap: 12px;
+}
+.acontrol > small {
+  gap: 6px;
+  font-size: 11.5px;
+}
+.acontrol p,
+.calc p {
+  margin: 0;
+}
+.acontrol details {
+  margin: 0;
+}
+.acontrol label,
+.calc label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  min-width: 0;
+  color: var(--sub);
+}
+.acontrol button.primary,
+.asession button {
+  height: 36px;
+}
+.active-desk .warn {
+  color: var(--gold);
+}
+.afields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.calc .afields {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.calc .afields label:nth-child(4) {
+  grid-column: span 2;
+}
+.calc dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px;
+  margin: 0;
+  font-size: 12px;
+}
+.calc dt {
+  color: var(--sub);
+}
+.calc dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 580;
+}
+.calc small {
+  font-size: 11.5px;
+}
+.counter {
+  border-block: 1px solid var(--line);
+  padding: 10px 0;
+  justify-content: space-between;
+}
+.counter b {
+  display: block;
+  font-size: 15px;
+  font-weight: 620;
+}
+.counter > div:last-child {
+  text-align: right;
+}
+.anote {
+  margin: 1px auto 10px 5px;
+}
+.outcome table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin: 0 0 11px;
+}
+.outcome td,
+.outcome th {
+  padding: 7px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+.outcome th {
+  color: var(--sub);
+  font-weight: 500;
+}
+.outcome td:first-child,
+.outcome th:first-child {
+  text-align: left;
+}
+.following {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  margin-left: auto;
+}
+@container (max-width:1050px) {
+  .agrid {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+  .measures {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .piece:nth-child(odd) {
+    border: none;
+    padding-left: 0;
+  }
+  .price-curve text {
+    font-size: 15px;
+  }
+  .keyline {
+    gap: 10px;
+    font-size: 11px;
+  }
+  .active-top h1 {
+    font-size: 17px;
+  }
+}
+@container (max-width:810px) {
+  .agrid {
+    grid-template-columns: 1fr;
+  }
+  .active-top {
+    flex-wrap: wrap;
+  }
+  .active-top .ticker {
+    display: none;
+  }
+  .acol:nth-child(2) {
+    grid-row: 1;
+  }
+}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seeberg Terminal · Från bolagsanalys till övningshandel</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/produkt.css" />
+    <script type="module" src="/produkt.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="word" href="/produkt"
+          ><img src="/logo.svg" alt="" width="28" /><b>Seeberg</b> Terminal</a
+        >
+        <nav><a href="#arbetssatt">Så funkar det</a><a href="#teknik">Teknik</a></nav>
+        <a href="/">Öppna terminalen ↗</a>
+      </div>
+    </header>
+    <main>
+      <section class="wrap hero">
+        <div>
+          <small>Seeberg Terminal &nbsp; / &nbsp; Förhandsversion 0.1</small>
+          <h1>Vad händer om<br />aktien faller?</h1>
+          <p>
+            Du kanske har samma aktie på tre konton. Då vill du se vad en kursrörelse betyder för hela
+            ditt sparande. Jag byggde Seeberg Terminal för att kunna ställa den frågan, granska svaret
+            och prova en idé med fiktiva pengar.
+          </p>
+          <a class="button" href="/">Prova med övningspengar &nbsp; →</a>
+          <div class="note">Lokalt på din dator. Börja utan konto eller AI.</div>
+        </div>
+        <article>
+          <div class="bar"><b>Investor B</b><label>Fiktivt exempel</label></div>
+          <div class="value">
+            <small>Effekt vid vald kursrörelse</small><strong id="effect">−420 kr</strong>
+          </div>
+          <svg
+            id="plot"
+            viewBox="0 0 400 124"
+            role="img"
+            aria-label="Illustration av en antagen kursrörelse, ingen historisk kurs"
+          >
+            <g stroke="#d8e0ec" stroke-width="1"><path d="M0 10H400M0 62H400M0 114H400" /></g>
+            <path d="M2 62H398" stroke="#738099" stroke-dasharray="3,5" />
+            <path id="curve" d="M2 62L398 88" fill="none" stroke="#b53744" stroke-width="2.5" />
+            <circle id="point" cx="395" cy="88" r="4" />
+          </svg>
+          <div class="bar">
+            <label for="change">Antagen kursrörelse</label><output id="pct" for="change">−10 %</output>
+          </div>
+          <input id="change" type="range" min="-20" max="20" value="-10" step="1" />
+          <div class="bar account"><span>Avanza · 8 aktier</span><b id="a"></b></div>
+          <div class="bar account"><span>Nordnet · 4 aktier</span><b id="b"></b></div>
+          <div class="bar account"><span>Montrose · 2 aktier</span><b id="c"></b></div>
+          <div class="note">14 aktier × 300 kr. Dra i reglaget och se effekten i kronor.</div>
+        </article>
+      </section>
+      <section class="band" id="arbetssatt">
+        <div class="wrap">
+          <small>Arbetssätt</small>
+          <h2>Från en fråga till ett test</h2>
+          <div class="steps">
+            <div>
+              <small>01 &nbsp; Samla</small>
+              <h3>Få grepp om innehaven</h3>
+              <p>
+                Öppna en portföljfil från flera mäklare i ett gemensamt format. Samma ISIN räknas ihop
+                och filen stannar i fliken. <a href="/exempel.csv" download>Hämta exempelfilen</a>.
+              </p>
+            </div>
+            <div>
+              <small>02 &nbsp; Undersök</small>
+              <h3>Välj din egen AI</h3>
+              <p>
+                Läs en rapport med en färdig analysmall. Lägg till källutdrag och granska frågan innan
+                den lämnar datorn. Välj ChatGPT, ett eget API, en lokal modell eller kopiera texten till
+                valfri chatt.
+              </p>
+            </div>
+            <div>
+              <small>03 &nbsp; Pröva</small>
+              <h3>Räkna efter kostnader</h3>
+              <p>
+                Kör samma övningsaffärer med tre avgiftsprofiler. Se hur mycket som försvinner i spread,
+                courtage och prisglidning. Jämför med att köpa en gång och behålla till slutet.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap guide" id="teknik">
+        <div>
+          <small>Under ytan</small>
+          <h2>Du väljer vad du kopplar in.</h2>
+          <p>
+            Med Ctrl K kan du till exempel skriva <kbd>Volvo B risk</kbd> och öppna ett scenario direkt.
+          </p>
+        </div>
+        <div>
+          <details open>
+            <summary>Vad är MCP?</summary>
+            <p>
+              Model Context Protocol är ett sätt för en AI-assistent att använda verktyg. Seeberg
+              Terminal har tre läsverktyg för övningsdata. En separat Avanza MCP kan med tillstånd läsa
+              en publik kursbild för vald aktie.
+            </p>
+          </details>
+          <details>
+            <summary>Vad kan jag automatisera?</summary>
+            <p>
+              Servern kan simulera köp och sälj i ett dagspass. Du väljer risknivå, tid och fiktivt
+              kapital. Det fungerar när fliken är stängd så länge servern körs. Molndriften är förberedd
+              lokalt.
+            </p>
+          </details>
+          <details>
+            <summary>Hur fungerar bankkopplingarna?</summary>
+            <p>
+              Avanza, Nordnet och Montrose finns som övningskonton och i filvyn. Ingen bankinloggning
+              behövs för demot. Den här versionen kan inte lägga riktiga order eller synka dina
+              bankkonton automatiskt.
+            </p>
+          </details>
+          <details>
+            <summary>Vad kostar det?</summary>
+            <p>
+              Simuleringen kräver ingen modell eller gemensam betaltjänst. Du ansvarar för villkoren,
+              kvoten och eventuella avgifter för din egen AI, marknadsdata och drift.
+            </p>
+          </details>
+          <details>
+            <summary>Hur är appen byggd?</summary>
+            <p>
+              Node.js, SQLite och ett lokalt webbgränssnitt. Ordermotorn räknar i hela ören. En separat
+              testmiljö för Cloudflare Workers och D1 provar samma regler vid omstarter och upprepade
+              kontroller.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        Seeberg Terminal · Fristående från mäklare och AI-leverantörer. Övningsresultat säger inget om
+        framtida avkastning.
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,234 @@
+.ai .chat-connected,
+.ai .answer-head,
+.ai .answer-wave,
+.ai .turn .answer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.chat-connected,
+.answer-head time,
+.answer-head small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.chat-connected i,
+.answer-wave i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.chat-connected i {
+  background: var(--gain, #36bb96);
+}
+.ai .turn {
+  flex: none;
+  min-width: 0;
+  margin-block: 6px 24px;
+}
+.ai .turn > div {
+  width: fit-content;
+  font-size: 14px;
+  line-height: 1.55;
+  border: 1px solid var(--grid);
+}
+.ai .turn article {
+  margin-top: 18px;
+}
+.ai .answer-head {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue);
+  min-height: 30px;
+  padding: 0 0 6px;
+  border-bottom: 1px solid var(--soft);
+}
+.ai .answer-head svg {
+  width: 16px;
+  height: 16px;
+}
+.ai .answer-head small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+  font-weight: 400;
+}
+.ai .answer-head time {
+  font-weight: 450;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ai .answer-wave {
+  gap: 4px;
+  padding-right: 4px;
+}
+.answer-wave i {
+  width: 5px;
+  height: 5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .answer-wave i {
+    animation: writing 1.15s ease-in-out infinite;
+  }
+  .answer-wave i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .answer-wave i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+@keyframes writing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.42;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+.ai .answer-body strong {
+  font-weight: 690;
+}
+.ai .answer-body {
+  font-weight: 420;
+  font-size: 15px;
+  line-height: 1.67;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.answer-body h4 {
+  font-size: 16px;
+  font-weight: 635;
+  margin: 20px 0 6px;
+  letter-spacing: -0.25px;
+}
+.answer-body h4:first-child {
+  margin-top: 10px;
+}
+.answer-body :is(ul, ol) {
+  padding-left: 23px;
+  margin: 6px 0 14px;
+}
+.answer-body li {
+  margin: 4px 0;
+}
+.answer-body li::marker {
+  color: var(--blue);
+}
+.answer-body :is(pre, code) {
+  background: var(--base);
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-size: 0.92em;
+  white-space: pre-wrap;
+}
+.answer-body pre {
+  padding: 10px 12px;
+}
+.answer-table {
+  overflow: auto;
+  margin-block: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.ai .answer-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.ai .answer-table :is(td, th) {
+  padding: 8px 12px;
+  white-space: normal;
+  min-width: 104px;
+  line-height: 1.45;
+  text-align: right;
+  border-bottom: 1px solid var(--soft);
+}
+.ai .answer-table :is(td, th):first-child {
+  text-align: left;
+}
+.ai .answer-table th {
+  color: var(--sub);
+  background: var(--base);
+  font-weight: 550;
+}
+.ai .answer-table tr:last-child td {
+  border-bottom: 0;
+}
+.ai .turn .answer-actions {
+  gap: 2px;
+  flex-wrap: wrap;
+  margin: 10px 0 0 -7px;
+}
+.ai .turn .answer-actions button {
+  color: var(--muted);
+}
+.ai .turn .answer-actions button:hover {
+  color: var(--blue);
+  background: var(--selected);
+}
+.ai .turn .answer-actions svg,
+.ai .stop-chat svg,
+.ai .chat-jump svg {
+  width: 14px;
+  height: 14px;
+}
+.ai .turn .answer-failure {
+  color: var(--loss, #dc8a74);
+}
+.ai .turn .answer-hint,
+.ai .turn .answer-failure {
+  font-size: 13px;
+}
+.ai .turn .answer-hint {
+  color: var(--sub);
+}
+.ai .compose {
+  position: relative;
+}
+.ai .chat-jump {
+  position: absolute;
+  top: -44px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--raised);
+  border: 1px solid var(--grid);
+  border-radius: 6px;
+  box-shadow: 0 2px 12px #0002;
+  padding: 7px 12px;
+  font-size: 12px;
+}
+.ai .tools button.stop-chat {
+  padding: 8px 12px;
+  color: var(--ink);
+  border: 1px solid var(--grid);
+  background: var(--raised);
+}
+.ai .stop-chat svg {
+  fill: currentColor;
+  width: 11px;
+  height: 11px;
+}
+.ai .chat-back {
+  font-size: 13px;
+  color: var(--blue);
+  padding-bottom: 6px;
+}
+.ai .composer textarea {
+  field-sizing: content;
+  display: block;
+}
+@media (max-width: 1050px) {
+  .ai .chat-connected {
+    font-size: 0;
+    gap: 0;
+  }
+}

@@ -1,0 +1,455 @@
+.bankdesk {
+  overflow: auto;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 10px 12px 24px;
+}
+.bankdesk .brow,
+.bankdesk .bline,
+.bankdesk h2,
+.bankdesk .bcheck,
+.bankdesk .bhit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bankdesk .btop {
+  padding: 5px 5px 10px;
+}
+.bankdesk .btop > svg {
+  color: var(--blue);
+}
+.bankdesk h1 {
+  font-size: 20px;
+  letter-spacing: -0.6px;
+}
+.bankdesk .btabs {
+  margin: 0 0 12px;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  overflow: auto;
+}
+.bankdesk button:not(.outline, .primary) {
+  min-height: 32px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.bankdesk .btabs button:not(.outline, .primary) {
+  padding: 9px 14px;
+  border-bottom: 2px solid transparent;
+  color: var(--sub);
+  border-radius: 0;
+}
+.bankdesk button[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--selected);
+}
+.bankdesk .btabs button[aria-pressed="true"]:not(.outline, .primary) {
+  border-color: var(--blue);
+  background: transparent;
+  color: var(--blue);
+}
+.bankdesk .bgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(285px, 27cqw, 365px);
+  gap: 12px;
+}
+.bankdesk .bcol,
+.bankdesk .bpanel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 12px;
+}
+.bankdesk .bpanel {
+  padding: clamp(14px, 1.5cqw, 24px);
+  overflow: visible;
+}
+.bankdesk .bpanel h2 {
+  font-size: 16px;
+  letter-spacing: -0.35px;
+  overflow-wrap: anywhere;
+}
+.bankdesk .bpanel h2 svg {
+  color: var(--blue);
+}
+.bankdesk .brow {
+  flex-wrap: wrap;
+}
+.bankdesk small,
+.bankdesk label {
+  color: var(--muted);
+  font-size: 12px;
+}
+.bankdesk .gain {
+  color: var(--green);
+}
+.bankdesk .loss {
+  color: var(--red);
+}
+.bankdesk p {
+  color: var(--sub);
+  line-height: 1.6;
+  margin: 0;
+}
+.bankdesk .bpanel :is(input:not([type="checkbox"]), select, textarea) {
+  color: var(--ink);
+  border: 1px solid var(--grid);
+  border-radius: 4px;
+  min-height: 36px;
+  font: inherit;
+  background: var(--bg);
+  padding: 7px 10px;
+  min-width: 0;
+}
+.bankdesk .bpanel label :is(input:not([type="checkbox"]), select) {
+  width: 100%;
+  margin-top: 5px;
+  font-size: 13px;
+}
+.bankdesk .bpanel :is(textarea, .banswer) {
+  resize: vertical;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 400px;
+  overflow: auto;
+}
+.bankdesk .bpanel form input {
+  flex: 1;
+  min-width: 120px !important;
+}
+.bankdesk .bpanel input[type="checkbox"] {
+  accent-color: var(--blue);
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.bankdesk .bcheck {
+  cursor: pointer;
+  color: var(--sub);
+}
+.bankdesk .bline,
+.bankdesk .bhit {
+  justify-content: space-between;
+  gap: 12px;
+}
+.bankdesk .bline,
+.bankdesk details,
+.bankdesk .bnews {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.bankdesk summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.bankdesk details[open] > * + * {
+  margin-top: 10px;
+}
+.bankdesk .bhit:not(.outline, .primary) {
+  text-align: left;
+  padding: 11px 12px;
+  width: 100%;
+  border: 1px solid var(--soft);
+  border-radius: 5px;
+  white-space: normal;
+}
+.bankdesk .bhit b {
+  font-size: 14px;
+}
+.bankdesk .bhit svg {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.bankdesk .bhit small,
+.bankdesk td small {
+  display: block;
+}
+.bhits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+  max-height: 245px;
+  overflow: auto;
+}
+.bankdesk .bprice {
+  color: var(--muted);
+}
+.bankdesk .bprice strong {
+  color: var(--ink);
+  font-size: 29px;
+  letter-spacing: -1px;
+  margin-right: 4px;
+}
+.bankdesk .bprice b {
+  margin-left: 10px;
+}
+.bankdesk .brange {
+  gap: 4px;
+  border-top: 1px solid var(--soft);
+  padding-top: 10px;
+}
+.bankdesk .bcurve > svg {
+  width: 100%;
+  cursor: crosshair;
+  outline-offset: 0;
+  touch-action: pan-y;
+}
+.bankdesk .bcurve text {
+  fill: var(--muted);
+  font-size: 12px;
+}
+.bankdesk .bmetrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(106px, 1fr));
+  border-top: 1px solid var(--line);
+  gap: 12px;
+  padding-block: 12px 2px;
+}
+.bankdesk .bm strong {
+  display: block;
+  font-size: 17px;
+}
+.bankdesk .bsplit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.bankdesk .bsplit > * {
+  min-width: 0;
+}
+.bankdesk .bscroll {
+  overflow: auto;
+}
+.bankdesk table {
+  border-collapse: collapse;
+  font-size: 12px;
+  width: 100%;
+}
+.bankdesk :is(td, th) {
+  padding: 9px 7px;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--soft);
+}
+.bankdesk :is(td, th):first-child {
+  text-align: left;
+}
+.bankdesk th {
+  color: var(--muted);
+  font-weight: 500;
+}
+.bankdesk td button:not(.outline, .primary) {
+  color: var(--blue);
+  padding: 0;
+}
+.bankdesk .warn {
+  color: var(--red);
+  padding: 5px 0 10px;
+}
+.bankdesk .primary,
+.bankdesk .outline {
+  min-height: 35px;
+}
+@container (max-width:890px) {
+  .bankdesk .bgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bankdesk .bcol + .bcol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    align-items: start;
+  }
+}
+.bankdesk .banklinks {
+  display: grid;
+  gap: 1px;
+}
+.bankdesk .banklinks button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 500;
+  text-align: left;
+  color: var(--sub);
+}
+.bankdesk .banklinks svg {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+.bankdesk .bpanel button {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.bankdesk .brow select {
+  max-width: 100%;
+}
+.bankwindow {
+  position: fixed;
+  inset: 49px 0 0;
+  background: var(--base);
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0 14px 14px;
+}
+.bankwindowbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 55px;
+  font-size: 14px;
+}
+.bankwindowbar svg {
+  color: var(--green);
+  width: 18px;
+}
+.bankwindowbar small,
+.bankwindowbar span {
+  color: var(--muted);
+}
+.bankwindowbar .push {
+  flex: 1;
+}
+.openingbank {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+@media (max-width: 1090px) {
+  .bankwindowbar span {
+    display: none;
+  }
+}
+.bankdesk .quote-trial {
+  margin-bottom: 16px;
+  max-width: 860px;
+  margin-inline: auto;
+}
+.bankdesk .checkrow {
+  display: grid;
+  grid-template-columns: minmax(88px, 1fr) minmax(100px, 1fr) minmax(136px, 2fr);
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  gap: 8px;
+  font-weight: 600;
+}
+.bankdesk .checkrow small {
+  display: block;
+  font-weight: 400;
+}
+.bankdesk .scan-log {
+  overflow: auto;
+  font-variant-numeric: tabular-nums;
+}
+.bankdesk .scan-log table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.bankdesk .scan-log :is(th, td) {
+  padding: 8px 10px 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.bankdesk .scan-log th,
+.bankdesk .scan-log small {
+  color: var(--muted);
+  font-weight: 500;
+}
+.bankdesk .scan-log td:nth-child(2) small {
+  display: block;
+  font-size: 11px;
+}
+.bankdesk .scan-log td:not(:nth-child(2), :last-child) {
+  white-space: nowrap;
+}
+.bankdesk .scan-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.bankdesk .scan-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.bankdesk .scan-cards button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  height: auto;
+  min-width: 0;
+  gap: 5px;
+  padding: 12px;
+  background: var(--base);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.bankdesk .scan-cards button:hover {
+  background: var(--hover);
+}
+.bankdesk .scan-cards button[aria-pressed="true"] {
+  border-color: var(--blue);
+  background: var(--selected);
+}
+.bankdesk .scan-cards strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 17px;
+}
+.bankdesk .scan-fill,
+.bankdesk .scan-rules {
+  padding: 10px 12px;
+  background: var(--base);
+  border-left: 2px solid var(--line);
+}
+.bankdesk .scan-rules {
+  display: grid;
+  gap: 7px;
+}
+.bankdesk .scan-rules p {
+  margin: 0;
+}
+.bankdesk .scan-log {
+  max-height: 360px;
+  scrollbar-gutter: stable;
+}
+.bankdesk .scan-log th {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+}
+.bankdesk .bpanel {
+  container-type: inline-size;
+}
+@container (max-width:470px) {
+  .bankdesk .scan-cards {
+    grid-template-columns: 1fr;
+  }
+  .bankdesk .scan-cards button {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 8px 10px;
+  }
+  .bankdesk .scan-cards button small {
+    grid-column: 1/-1;
+  }
+}

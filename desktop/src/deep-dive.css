@@ -1,0 +1,131 @@
+.i-fund-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.i-deep .i-stock {
+  gap: 7px;
+  min-width: 120px;
+}
+.i-deep .i-stock .pin-stock {
+  display: inline-flex;
+  opacity: 1;
+  padding: 2px;
+}
+.i-checks {
+  display: inline-flex;
+  gap: 3px;
+  vertical-align: middle;
+}
+.i-checks i {
+  width: 12px;
+  height: 7px;
+  border-radius: 1px;
+  background: var(--grid);
+}
+.i-checks [data-ok="true"] {
+  background: var(--green);
+}
+.i-checks [data-ok="null"] {
+  border: 1px dashed var(--muted);
+  background: none;
+}
+.i-screen td {
+  padding-block: 7px;
+}
+.i-paper {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 2px var(--inset) var(--inset);
+}
+.i-paper label {
+  font-size: 13px;
+  font-weight: 580;
+}
+.i-paper textarea {
+  resize: vertical;
+  min-height: 56px;
+  line-height: 1.55;
+}
+.i-paper input[type="date"] {
+  max-width: 210px;
+}
+.i-deep table input[type="number"] {
+  text-align: right;
+  width: 82px;
+}
+.i-deep .i-actions input[type="number"] {
+  width: 132px;
+}
+.i-compare-bars {
+  padding: 18px var(--inset);
+  display: grid;
+  gap: 8px;
+  max-width: 850px;
+}
+.i-compare-bars > div {
+  display: grid;
+  grid-template-columns: 70px 1fr 124px;
+  gap: 18px;
+  align-items: center;
+  color: var(--sub);
+}
+.i-compare-bars > div > div {
+  position: relative;
+  height: 9px;
+  background: var(--grid);
+  border-radius: 1px;
+}
+.i-compare-bars i {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  opacity: 0.75;
+}
+.i-compare-bars b {
+  position: absolute;
+  height: 19px;
+  width: 2px;
+  top: -5px;
+  background: var(--ink);
+}
+.i-compare-bars strong {
+  text-align: right;
+  font-size: 13px;
+}
+.i-docs .kit-list {
+  max-height: none;
+  overflow: visible;
+}
+.i-docs .kit-list summary {
+  display: flex;
+  gap: 6px;
+  cursor: pointer;
+  align-items: center;
+}
+.i-docs .kit-list p {
+  overflow-wrap: anywhere;
+}
+.i-deep .i-line b {
+  flex: none;
+}
+@container (max-width:1050px) {
+  .i-screen :is(td, th):nth-child(5) {
+    display: none;
+  }
+  .i-fund-grid {
+    gap: 8px;
+  }
+  .i-fund-grid .i-key :is(dt, dd) {
+    font-size: 12px;
+  }
+  .i-fund-grid .i-key div {
+    gap: 5px;
+  }
+}
+@container (max-width:890px) {
+  .i-screen :is(td, th):nth-child(7) {
+    display: none;
+  }
+}

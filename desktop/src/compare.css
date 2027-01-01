@@ -1,0 +1,227 @@
+.versus .desk-card.versus-main {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 20px 14px;
+}
+.versus .desk-status {
+  max-width: 1260px;
+}
+.versus .desk-cardtop {
+  padding: 18px 0;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.versus .desk-cardtop button.primary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+}
+.versus-tools,
+.versus-id,
+.versus-options h3 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.versus-id {
+  justify-content: flex-end;
+  gap: 1px;
+  margin: -4px 0 4px;
+}
+.versus-scroll {
+  overflow: auto;
+}
+.versus-scroll table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.versus-scroll th,
+.versus-scroll td {
+  padding: 10px 12px;
+  text-align: right;
+  font-weight: 500;
+  white-space: normal;
+  height: auto;
+  color: var(--ink);
+  border-block: 1px solid var(--line);
+  background: transparent;
+  position: static;
+}
+.versus-scroll th:first-child {
+  text-align: left;
+  color: var(--sub);
+  padding-left: 0;
+  width: 145px;
+}
+.versus-scroll thead th {
+  vertical-align: bottom;
+  background: var(--soft);
+}
+.versus-scroll thead th:first-child {
+  padding-left: 12px;
+}
+.versus-scroll th small,
+.versus-options small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 3px;
+}
+.versus-scroll .desk-link {
+  font-size: 14px;
+  max-width: 100%;
+  white-space: normal;
+  text-align: right;
+  justify-content: flex-end;
+  padding: 0;
+  gap: 6px;
+}
+.versus-scroll td .desk-link {
+  font-size: 13px;
+}
+.versus .desk-link svg,
+.versus .primary svg,
+.versus-options svg {
+  height: 15px;
+  width: 15px;
+}
+.versus-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.versus-bar b {
+  font-weight: 550;
+  white-space: nowrap;
+  order: 2;
+  min-width: 66px;
+}
+.versus-bar > span {
+  position: relative;
+  display: block;
+  flex: 1;
+  max-width: 126px;
+  height: 7px;
+  background: var(--soft);
+}
+.versus-bar > span:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  height: 15px;
+  width: 1px;
+  background: var(--line);
+}
+.versus-bar i {
+  position: absolute;
+  height: 100%;
+  background: currentColor;
+  border-radius: 1px;
+}
+.versus-note,
+.versus-main > p {
+  margin: 14px 0 2px;
+  color: var(--sub);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.versus-options h3 {
+  justify-content: space-between;
+  font-size: 14px;
+  margin: 16px 0 9px;
+}
+.versus-options > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.versus-options > div button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+  padding: 12px;
+  min-width: 0;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
+.versus-options > div button:hover {
+  border-color: var(--blue);
+}
+.versus-options > div span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.versus-options b {
+  font-weight: 550;
+}
+.versus-options > div svg {
+  color: var(--blue);
+}
+.versus main {
+  min-height: 0;
+}
+@container (max-width:980px) {
+  .versus-scroll th:first-child {
+    width: 125px;
+  }
+  .versus-scroll th,
+  .versus-scroll td {
+    padding-inline: 7px;
+  }
+  .versus-bar {
+    gap: 4px;
+  }
+  .versus-bar b {
+    min-width: 59px;
+  }
+}
+.versus .versus-id button {
+  padding: 0;
+  min-width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: var(--sub);
+}
+.versus .versus-id button:hover {
+  background: var(--panel);
+  color: var(--ink);
+}
+.versus .versus-id button[aria-pressed="true"] {
+  color: var(--blue);
+}
+.versus .versus-tools .outline {
+  padding: 0 12px;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.versus .versus-tools .outline svg {
+  width: 15px;
+  height: 15px;
+}
+.versus .desk-cardtop .versus-tools {
+  flex-wrap: wrap;
+}
+.versus .versus-main .desk-caution {
+  color: var(--loss, var(--red));
+}
+.versus .versus-scroll thead th {
+  padding-top: 7px;
+}
+.versus .versus-scroll thead .desk-link {
+  font-size: 15px;
+  font-weight: 600;
+}

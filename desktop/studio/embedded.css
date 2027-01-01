@@ -1,0 +1,407 @@
+/* Samma typsnitt, ytor och tangentbordsfokus som i huvudfönstret. */
+:root {
+  --surface: white;
+  --paper: #eef2f8;
+  --soft: #f4f7fb;
+  --hover: #edf2fc;
+  --line: #d3dce8;
+  --edge: #bfcbdd;
+  --ink: #101722;
+  --muted: #506078;
+  --accent: #254fb1;
+  --selected: #e4edff;
+  --action: #254fb1;
+  --action-text: #fff;
+  --up: #067558;
+  --down: #b63445;
+  --focus: #254fb1;
+  color-scheme: light;
+}
+:root[data-mode="dark"] {
+  --surface: #131922;
+  --paper: #0d1117;
+  --soft: #1b2431;
+  --hover: #1b2635;
+  --line: #29323f;
+  --edge: #38485d;
+  --ink: #f2f6fd;
+  --muted: #a3b2c7;
+  --accent: #a8ccff;
+  --selected: #1c2d43;
+  --action: #a8ccff;
+  --action-text: #0d2038;
+  --up: #64d6b0;
+  --down: #f58d93;
+  --focus: #a8ccff;
+  color-scheme: dark;
+}
+:root[data-mode],
+:root {
+  --bg: var(--paper);
+  --panel: var(--surface);
+  --sub: var(--muted);
+  --blue: var(--accent);
+  --red: var(--down);
+  --teal: var(--up);
+  --rail: var(--surface);
+}
+body {
+  --aside: 0px;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  min-width: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    500 14px/1.48 Inter,
+    "Segoe UI",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+* {
+  scrollbar-color: var(--edge) transparent;
+  scrollbar-width: thin;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  border-radius: 5px;
+}
+button.primary,
+#desk button.primary,
+button.primary:hover {
+  background: var(--action);
+  color: var(--action-text);
+  border-color: transparent;
+}
+button.primary:hover {
+  filter: brightness(0.93);
+}
+body > header:not(:has(#tools)),
+footer.between,
+main.wrap > footer,
+header .brand,
+#search,
+.monogram,
+#nav [data-do="ideas"],
+#nav [data-do="research"],
+#tools [data-do="theme"] {
+  display: none !important;
+}
+main.wrap {
+  width: auto;
+  max-width: 1640px;
+  padding: 0 clamp(16px, 2.4vw, 36px) 25px;
+  margin: auto;
+}
+.title.between {
+  padding: 21px 0 11px;
+  gap: 12px;
+}
+.title > div:first-child {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-direction: row-reverse;
+}
+.title h1 {
+  font-weight: 620;
+  font-size: 25px;
+  line-height: 1.3;
+  letter-spacing: -0.7px;
+  margin: 0;
+}
+.title small,
+.eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+main.wrap nav {
+  gap: 26px;
+  margin: 0 0 12px;
+}
+main.wrap nav button {
+  font-size: 13px;
+  font-weight: 565;
+  padding: 11px 1px;
+  border-radius: 0;
+}
+main.wrap nav [aria-current="true"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.wrap button:not(.link, .plain, nav button, .switch button) {
+  min-height: 33px;
+  padding: 8px 13px;
+}
+.pane,
+.card,
+dialog,
+.box,
+.plot,
+.assume {
+  border-radius: 7px;
+  box-shadow: none;
+}
+.pane {
+  padding: clamp(15px, 1.65vw, 23px);
+}
+.pane h2,
+h2 {
+  font-size: 20px;
+  letter-spacing: -0.52px;
+  line-height: 1.25;
+  font-weight: 615;
+}
+.pane h2 {
+  margin-top: 5px;
+}
+.pane p {
+  max-width: 90ch;
+}
+.pane td,
+.pane th {
+  padding-block: 11px;
+}
+.pane tr:hover td {
+  background: var(--hover);
+}
+dialog {
+  max-height: 93vh;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  box-shadow: 0 16px 70px #0005;
+}
+dialog::backdrop {
+  background: #050a1277;
+  backdrop-filter: blur(3px);
+}
+body:has(#desk) {
+  padding: 0 !important;
+  display: block;
+}
+body:has(#desk) > header {
+  justify-content: flex-end;
+  position: absolute;
+  inset: 0 10px auto auto;
+  max-width: 360px;
+  width: auto;
+  height: 49px;
+  gap: 5px;
+  padding: 0 6px;
+  background: transparent;
+  z-index: 6;
+  border: 0;
+}
+body:has(#desk) #rail {
+  display: flex;
+  align-items: center;
+  position: relative;
+  inset: auto;
+  width: auto;
+  height: 49px;
+  border: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  overflow: visible;
+  padding-left: 13px;
+  z-index: 4;
+}
+#rail nav#nav {
+  flex-direction: row;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+  width: auto;
+  height: 100%;
+}
+#rail nav#nav button {
+  display: inline-flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 550;
+  min-width: unset;
+  padding: 0 10px;
+  height: 31px;
+  width: auto;
+  color: var(--muted);
+  box-shadow: none;
+}
+#rail nav#nav button:is(.on, :hover) {
+  background: var(--selected);
+  color: var(--accent);
+}
+#rail nav#nav [data-do="ideas"],
+#rail nav#nav [data-do="research"] {
+  display: none;
+}
+#nav .icon {
+  width: 15px;
+  height: 15px;
+}
+#desk {
+  padding: 16px 20px;
+  margin: auto;
+}
+#desk h1 {
+  font-size: 24px;
+  letter-spacing: -0.6px;
+}
+#desk button {
+  min-height: 34px;
+}
+#summary {
+  padding-block: 10px;
+}
+#main {
+  padding: 10px;
+  gap: 10px;
+}
+body:has(#desk) > footer {
+  margin: 0;
+  padding: 10px 15px;
+}
+@media (max-width: 1110px) {
+  #rail nav#nav button {
+    padding: 0 8px;
+  }
+  #rail nav#nav .icon {
+    display: none;
+  }
+  .tools .tag {
+    font-size: 11px;
+  }
+}
+@media (max-width: 980px) {
+  #tools .tag {
+    display: none;
+  }
+  .title small {
+    display: none;
+  }
+  #desk {
+    padding: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  select,
+  input,
+  textarea,
+  tbody tr {
+    transition:
+      background-color 95ms ease-out,
+      border-color 95ms ease-out,
+      color 95ms ease-out;
+  }
+  dialog[open] {
+    animation: open-dialog 120ms ease-out;
+  }
+}
+@keyframes open-dialog {
+  from {
+    opacity: 0.5;
+    translate: 0 3px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* The desktop header owns navigation. Keep the existing dialogs and keyboard controls. */
+body:has(#desk) #rail,
+main.wrap:has(nav[aria-label="Studier"]) .title,
+main.wrap:has(nav[aria-label="Studier"]) nav,
+main.wrap:has(nav[aria-label="Bevakning"]) nav {
+  display: none !important;
+}
+body:has(#desk) > header {
+  position: relative;
+  max-width: none;
+  inset: auto;
+  justify-content: space-between;
+  height: 40px;
+  padding-inline: 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+body:has(#desk) > header::before {
+  content: "Övningskonton · Fiktiva kurser och pengar";
+  color: var(--sub);
+  font-size: 12px;
+}
+#tools .tag {
+  display: none;
+}
+body:has(#desk) #desk {
+  padding-top: 10px;
+}
+main.wrap:has(nav[aria-label="Bevakning"]) .title {
+  padding: 10px 0;
+}
+main.wrap:has(nav[aria-label="Bevakning"]) .title h1 {
+  display: none;
+}
+main.wrap:has(nav[aria-label="Bevakning"]) .title small {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+main.wrap:has(nav[aria-label="Studier"]),
+main.wrap:has(nav[aria-label="Bevakning"]) {
+  padding-inline: clamp(12px, 1.8vw, 28px);
+}
+main.wrap:has(nav[aria-label="Studier"]) {
+  padding-top: 10px;
+}
+.watch-connect {
+  padding: 10px 14px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.watch-connect a {
+  color: var(--blue);
+}
+.history-files {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+.month-plan {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 13px 15px;
+  flex: 1;
+}
+.month-plan p {
+  margin: 0 0 10px;
+}
+.month-plan .group {
+  margin-top: 12px;
+}

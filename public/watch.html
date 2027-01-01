@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bevakning · Seeberg Terminal</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/ideas.css" />
+    <link rel="stylesheet" href="/watch.css" />
+    <script type="module" src="/watch.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap between">
+        <a href="/" class="brand"
+          ><img src="/logo.svg" width="31" alt="" />Seeberg <span>Terminal</span></a
+        >
+        <div class="group">
+          <a class="back" href="/studier">Studier</a><a class="back" href="/ideer">Idéer</a
+          ><a href="/" class="back">Översikt</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="title between">
+        <div>
+          <small id="date">STOCKHOLM</small>
+          <h1>Bevakning</h1>
+        </div>
+        <div class="group">
+          <button data-go="reload">Uppdatera</button
+          ><button data-go="setup" class="primary">Bevaka bolag</button>
+        </div>
+      </div>
+      <div id="running"></div>
+      <nav aria-label="Bevakning">
+        <button data-go="stocks">Bolag</button><button data-go="reports">Rapporter</button
+        ><button data-go="news">Nyheter</button><button data-go="trial">Historiskt test · 01</button
+        ><button data-go="forward">Framåttest · 02</button><button data-go="live">Realtidsprov</button>
+      </nav>
+      <div id="status" role="status"></div>
+      <section id="content"></section>
+      <footer class="between">
+        <span>Lokalt · Enbart simulering</span><span id="linked"></span>
+      </footer>
+    </main>
+    <dialog aria-labelledby="modalName">
+      <div class="between">
+        <h2 id="modalName">Bevaka bolag</h2>
+        <button data-go="close" class="plain" aria-label="Stäng">✕</button>
+      </div>
+      <div id="setup"></div>
+      <div id="problem" role="alert"></div>
+    </dialog>
+  </body>
+</html>

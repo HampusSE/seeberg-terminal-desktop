@@ -1,0 +1,478 @@
+.out-nav,
+.out-nav button,
+.outlook .out-title,
+.outlook .out-tools,
+.out-status,
+.out-status span,
+.out-detail,
+.outlook header,
+.outlook label,
+.out-event .gain,
+.out-month button,
+.out-days {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.out-nav {
+  border-bottom: 1px solid var(--line);
+  gap: 18px;
+  flex-shrink: 0;
+  overflow: auto;
+}
+.out-nav button {
+  padding: 7px 3px 11px;
+  background: none;
+  border-radius: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+.out-nav button[aria-pressed="true"],
+.out-nav button:hover {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.out-nav svg,
+.outlook svg:not(.out-curve) {
+  height: 15px;
+  width: 15px;
+  flex-shrink: 0;
+}
+.outlook {
+  font-size: 13px;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1530px;
+  width: 100%;
+  margin: 0 auto 15px;
+}
+.outlook > * {
+  flex-shrink: 0;
+}
+.outlook .out-status,
+.out-detail {
+  font-size: 12px;
+  color: var(--muted);
+}
+.out-status span:nth-child(2) {
+  margin-left: auto;
+}
+.outlook h2,
+.outlook h3,
+.outlook p,
+.outlook dl,
+.outlook dd {
+  margin: 0;
+}
+.outlook h2 {
+  font-size: 25px;
+  letter-spacing: -0.7px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.outlook h3,
+.outlook header {
+  font-size: 15px;
+  font-weight: 600;
+}
+.outlook header,
+.out-detail {
+  padding: 13px 15px;
+  justify-content: space-between;
+}
+.outlook header {
+  border-bottom: 1px solid var(--soft);
+}
+.outlook small,
+.outlook p,
+.outlook label,
+.outlook details {
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--muted);
+}
+.outlook p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.outlook small {
+  display: block;
+}
+.outlook .gain {
+  color: var(--green);
+}
+.outlook .loss {
+  color: var(--red);
+}
+.outlook .out-caution {
+  color: var(--blue);
+  padding: 11px 14px;
+  background: var(--selected);
+  border-radius: 5px;
+}
+.out-title {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.out-title small {
+  color: var(--blue);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+  margin-bottom: 3px;
+}
+.outlook select,
+.outlook input {
+  min-width: 0;
+  height: 34px;
+  background: var(--base);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font: inherit;
+  color: var(--ink);
+  font-size: 13px;
+  padding: 0 10px;
+}
+.outlook select:focus,
+.outlook input:focus {
+  outline: 1px solid var(--blue);
+}
+.outlook .out-panel {
+  background: var(--panel);
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.out-now {
+  border-left: 2px solid var(--blue);
+  padding: 8px 14px;
+  background: var(--selected);
+  border-radius: 0 5px 5px 0;
+}
+.out-now div,
+.out-quote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 18px;
+}
+.out-now strong {
+  color: var(--blue);
+  font-weight: 600;
+}
+.out-now b,
+.out-quote b {
+  font-weight: 600;
+}
+.out-now span,
+.out-trade {
+  color: var(--muted);
+  font-size: 12px;
+}
+.out-now div > :last-child {
+  margin-left: auto;
+}
+.out-quote {
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 6px;
+}
+.out-quote small {
+  width: 100%;
+}
+.outlook .out-quote,
+.out-now,
+.outlook table {
+  font-variant-numeric: tabular-nums;
+}
+.out-split,
+.out-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(242px, 24%, 330px);
+  gap: 15px;
+  align-items: start;
+}
+.out-pair {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
+  align-items: stretch;
+}
+.outlook .out-scroll {
+  overflow: auto;
+}
+.outlook table {
+  width: 100%;
+  text-align: right;
+  font-size: 13px;
+  border-collapse: collapse;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.outlook table td,
+.outlook table th {
+  border-bottom: 1px solid var(--soft);
+  padding: 11px 14px;
+  text-align: right;
+}
+.outlook table th {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--base);
+}
+.outlook table :is(th, td):first-child {
+  text-align: left;
+}
+.outlook tr.chosen {
+  background: var(--selected);
+  box-shadow: inset 2px 0 var(--blue);
+}
+.outlook .out-split tbody tr {
+  cursor: pointer;
+  height: 62px;
+}
+.outlook tbody tr:not(.chosen):hover {
+  background: var(--hover);
+}
+.outlook button.out-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  height: auto;
+}
+.out-name > div {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: clamp(125px, 14vw, 270px);
+}
+.out-name > span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.out-curve {
+  display: block;
+  margin-left: auto;
+  width: 80px;
+  height: 26px;
+}
+.outlook .out-detail {
+  justify-content: flex-start;
+}
+.out-aside,
+.progress9 {
+  padding: 16px;
+}
+.out-aside h3 {
+  margin: 3px 0 10px;
+  font-size: 19px;
+  letter-spacing: -0.5px;
+}
+.out-aside dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 6px 0;
+  border-top: 1px solid var(--soft);
+  font-size: 12px;
+}
+.out-aside dt {
+  color: var(--muted);
+}
+.out-aside dd {
+  font-weight: 550;
+}
+.out-aside button {
+  margin-top: 12px;
+  width: 100%;
+}
+.outlook .out-note {
+  max-width: 870px;
+  overflow-wrap: anywhere;
+}
+.out-note p,
+.out-note details {
+  margin-top: 5px;
+}
+.outlook summary {
+  cursor: pointer;
+  color: var(--blue);
+}
+.outlook .out-empty {
+  text-align: center;
+  padding: 42px;
+}
+.outlook .out-empty > svg {
+  width: 32px;
+  height: 32px;
+  color: var(--blue);
+  margin: 0 auto 8px;
+}
+.out-empty p {
+  max-width: 490px;
+  margin: 10px auto 16px;
+}
+.out-split.agenda {
+  grid-template-columns: minmax(255px, 29%) minmax(0, 1fr);
+}
+.out-month {
+  padding: 14px;
+  margin-bottom: 13px;
+}
+.out-month .out-tools,
+.progress9 .out-tools {
+  justify-content: space-between;
+}
+.out-month h3:first-letter,
+.outlook header:first-letter {
+  text-transform: uppercase;
+}
+.out-month button {
+  justify-content: center;
+}
+.out-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  padding: 14px 0;
+  text-align: center;
+}
+.out-week button {
+  border-radius: 4px;
+  height: 41px;
+  padding: 0;
+  flex-direction: column;
+  gap: 0;
+  line-height: 1.15;
+  background: var(--selected);
+  font-size: 13px;
+}
+.out-week button small {
+  color: var(--blue);
+  font-size: 10px;
+}
+.out-week button:disabled {
+  background: transparent;
+  color: var(--muted);
+}
+.out-week button[aria-pressed="true"] {
+  outline: 1px solid var(--blue);
+}
+.out-month .text-link {
+  font-size: 12px;
+  margin: auto;
+}
+.out-event {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1.3fr) minmax(0, 1fr) 30px;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--soft);
+  padding: 9px 14px;
+}
+.out-event strong {
+  font-weight: 550;
+}
+.out-event button:first-child {
+  color: var(--blue);
+  background: var(--base);
+  height: 31px;
+}
+.out-event > div {
+  overflow-wrap: anywhere;
+}
+.out-agenda > .outline,
+.out-panel > details,
+.out-scroll > p,
+.out-agenda > p {
+  margin: 12px 15px;
+}
+.out-form {
+  display: grid;
+  align-items: end;
+  grid-template-columns: 1fr 1fr 148px 1.1fr auto;
+  gap: 10px;
+  padding: 14px;
+}
+.out-form label {
+  flex-direction: column;
+  gap: 5px;
+  align-items: stretch;
+  min-width: 0;
+}
+.out-form button {
+  height: 34px;
+}
+.out-days {
+  gap: 4px;
+  margin: 13px 0 9px;
+}
+.out-days span {
+  background: var(--line);
+  border-radius: 2px;
+  flex: 1;
+  height: 17px;
+}
+.out-days .pending {
+  background: var(--blue);
+}
+.out-days .done {
+  background: var(--green);
+}
+.out-days :is(.missed, .unmeasured) {
+  background: var(--red);
+}
+@container (max-width:1000px) {
+  .out-now div > :last-child {
+    margin-left: 0;
+  }
+  .out-nav {
+    gap: 10px;
+  }
+  .out-nav button {
+    font-size: 12px;
+  }
+  .outlook table td,
+  .outlook table th {
+    padding: 9px 8px;
+  }
+  .outlook .out-curve {
+    width: 58px;
+  }
+  .out-aside {
+    padding: 12px;
+  }
+  .outlook .out-pair {
+    grid-template-columns: 1fr;
+  }
+  .outlook .out-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .outlook .out-split:not(.agenda) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .outlook .out-aside dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+  }
+  .outlook .out-aside button {
+    width: auto;
+  }
+  .outlook .out-event {
+    padding: 9px;
+    gap: 5px;
+    grid-template-columns: 62px minmax(0, 1.25fr) minmax(0, 1fr) 26px;
+  }
+}

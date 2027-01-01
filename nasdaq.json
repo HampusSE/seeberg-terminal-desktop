@@ -1,0 +1,138 @@
+[
+  {
+    "month": "2024-08",
+    "url": "https://view.news.eu.nasdaq.com/view?id=b431878156fceb7b36afc68f09c018869&lang=en&src=rss",
+    "file": "https://attachment.news.eu.nasdaq.com/a1df3ea6dcb2e19f575f55dc545b22a9e",
+    "release": "2024-09-03T10:29:18+02:00",
+    "sha": "b3f11eaef62bdd5c1c94366c956ca4fd6135b2ecc0cff9f24a00b88f383fa2e5",
+    "normalized": "5a1c6ced0079c5ad5866de868ba2044745b29ac38898ace019d290beaee80121"
+  },
+  {
+    "month": "2024-09",
+    "url": "https://view.news.eu.nasdaq.com/view?id=b70a281c4a268982a408e6bbe9633b3fd&lang=en",
+    "file": "https://attachment.news.eu.nasdaq.com/a45c7d365da7e54055b231e5083adca25",
+    "release": "2024-10-02T12:54:03+02:00",
+    "sha": "c8a3ea5b406875d4ec59a1ae0a4aa7ec72a9e6e06d8317b9bc151cb8986809b6",
+    "normalized": "806481dd82eb91f5c1fb837ba9d57028687a3a0f25fb50820068494728a4c33d"
+  },
+  {
+    "month": "2024-12",
+    "url": "https://view.news.eu.nasdaq.com/view?id=b6b8d70842d7283e0f955dd2b44022a96&lang=en&src=rss",
+    "file": "https://attachment.news.eu.nasdaq.com/acb3958f608c11a62c7bd44525a1929f1",
+    "release": "2025-01-03T09:37:14+01:00",
+    "sha": "939407402ec22d2bcd0f3024d8d50bf8d649c3a915a6d1f4d95c06053240c004",
+    "normalized": "41b8d0191a791f407910c16ba9930d182b2f3484309f25ca0df3f407a30216a9"
+  },
+  {
+    "month": "2025-03",
+    "url": "https://view.news.eu.nasdaq.com/view?id=b6e35512eb6794b03edda6dcfe983fa03&lang=en&src=rss",
+    "file": "https://attachment.news.eu.nasdaq.com/af5b42c300cc6bf8f183afc013c858a90",
+    "release": "2025-04-02T09:36:54+02:00",
+    "sha": "241ef8ebfc8de7365021a17b37d444002a22e0b91af4705bdfea88fb136f58e6",
+    "normalized": "57e4641f894c5f382d911e14ee9408e267b5a7b07362ee2207df30d47bff31a9"
+  },
+  {
+    "month": "2025-09",
+    "url": "https://view.news.eu.nasdaq.com/view?id=bed552f00e76bb32618fee1d70aef7d07&lang=en&src=rss",
+    "file": "https://attachment.news.eu.nasdaq.com/ab8dcd71023aa28e645250391ea8e9790",
+    "release": "2025-10-02T13:08:26+02:00",
+    "sha": "d62c15c4f9146e2d7c80e04d555292c4a05b19c219174f20ad9c13b18c699b6b",
+    "normalized": "4225a987af49eca08b99c435a7cf6b64618959254dff95dcf5f6e4ed7212376d"
+  },
+  {
+    "month": "2025-10",
+    "url": "https://view.news.eu.nasdaq.com/view?id=bcff7ccfcd36ec24e0b179ba5a6bb3b9d&lang=en&src=rss",
+    "file": "https://attachment.news.eu.nasdaq.com/acd56de9aad8508817b179d9e7c2c3469",
+    "release": "2025-11-03T15:58:21+01:00",
+    "sha": "59c9899a6acb89557c48cb5dd91549126cb3429bdc5c1fb4ebb1a97b47593078",
+    "normalized": "003b1a9862ac1e09fa30a886374b054254884ddd4144c9c1d248f027abf2eb24"
+  },
+  {
+    "month": "2025-12",
+    "url": "https://view.news.eu.nasdaq.com/view?id=ba92757f16ec4d64735ceb93fecc55231&lang=en&src=rss",
+    "file": "https://attachment.news.eu.nasdaq.com/aeaa73bf3322b58abc628802614c50ab0",
+    "release": "2026-01-05T12:06:51+01:00",
+    "sha": "119f9487c4fa7b1b7e87c63902a039daa0dad05dc27a964a7312a4c5613a82fc",
+    "normalized": "92698b019fe195ec289acad59028b4a8a034d48802cde9d0f2e2052ee496d50e"
+  },
+  {
+    "month": "2026-01",
+    "url": "https://view.news.eu.nasdaq.com/view?id=bcf6d80584121dfcf37bf4abda61d4a5e&lang=en&src=rss",
+    "file": "https://attachment.news.eu.nasdaq.com/a2008e417a600ac5977e14b1f9e3aa38c",
+    "release": "2026-02-02T15:30:53+01:00",
+    "sha": "d4c02fcce42911765bc283f78e747f88ad27181397ec0e000108fd3ba9574ae3",
+    "normalized": "42bcd8df970a7366d6c32087c28bb3d9c895e5f0acd201bf7244f53c77077c81"
+  },
+  {
+    "month": "2026-02",
+    "url": "https://view.news.eu.nasdaq.com/view?id=ba36c6a512ab0f7c0c4c5f16ad33b7417&lang=en&src=rss",
+    "file": "https://attachment.news.eu.nasdaq.com/adece7f485da0e7e5b15c61e80717a745",
+    "release": "2026-03-02T13:52:05+01:00",
+    "sha": "b58df167b988bdda60b3fc1836cfc0628e199bca73b55f06aaabe2448535432b",
+    "normalized": "dc32a7897ec0f82f93d83d681d7ec994424eaed8003a2345e06fcbeb61dda213"
+  },
+  {
+    "month": "2026-03",
+    "url": "https://view.news.eu.nasdaq.com/view?id=b03cfe6ffeac067b9b032a122faee0b38&lang=en&src=rss",
+    "file": "https://attachment.news.eu.nasdaq.com/ab2bd6fd81f1c9d85be854d7861266a75",
+    "release": "2026-04-02T08:33:17+02:00",
+    "sha": "b1c098a8c6c2647404de1e6bbba14c9fe28203b579dfbb94344b82951337b749",
+    "normalized": "b040f58fa8c5b0bbfe38274acafca3dbff1dd7b18c77e56076495b42f3d31449"
+  },
+  {
+    "month": "2026-04",
+    "url": "https://view.news.eu.nasdaq.com/view?id=b3c4c6433f4c4e49832fa60e0d5615126&lang=en&src=rss",
+    "file": "https://attachment.news.eu.nasdaq.com/af5e81e7ae3daf2f0643709a4a1eae296",
+    "release": "2026-05-04T14:00:12+02:00",
+    "sha": "7608c5be9e55751553471864c18dbb0ea317b273666e004993fd74f43a1b764a",
+    "normalized": "381b81bea1059fe7dc56bfe245f273a967dc9fe472235c9430bf19b949e081d1"
+  },
+  {
+    "month": "2026-05",
+    "url": "https://view.news.eu.nasdaq.com/view?id=b4fb4777d23372a98f3ea6498ada51581&lang=en&src=rss",
+    "file": "https://attachment.news.eu.nasdaq.com/a7697638913b207e51c1c442d2d63809c",
+    "release": "2026-06-02T08:27:37+02:00",
+    "sha": "3351f89a9b5114e430723251063c5b146c744e31bbc900629350ef28d08f6118",
+    "normalized": "8ac31e78b521444acd3adbe9f17cc3d3424c24ecacb816fc05016ec51fafc247"
+  },
+  {
+    "month": "2026-07",
+    "url": "https://view.news.eu.nasdaq.com/view?id=b979f44925a22ffd44bbc7219949bd04a&lang=en&src=notices",
+    "file": "https://attachment.news.eu.nasdaq.com/a74e733c1eb075bd41d8eb662c49049b3",
+    "release": "2026-08-03T14:08:40+02:00",
+    "sha": "758346a49a455e9176538c860bd90724eb1ac6286a463dfecf7dcc4e3d0bd7ac",
+    "normalized": "61acb6c0483d21545e0d361104e8acc4b903a7654b0c0c2368b378f9f99116b7"
+  },
+  {
+    "month": "2026-08",
+    "url": "https://view.news.eu.nasdaq.com/view?id=b5b65b009be8b7eea2e0d404ae1410426&lang=en&src=rss",
+    "file": "https://attachment.news.eu.nasdaq.com/a44971a58d103780b854f22a6da99098e",
+    "release": "2026-09-02T10:07:23+02:00",
+    "sha": "be1a9cbdb59a214b569fa0279b4c2a98583a3b190c002fe6e563bb75ce486317",
+    "normalized": "0f51e256037f95f4d4385d2d8ed79936fce09c08d8e776f22c4d9a7b04c8360f"
+  },
+  {
+    "month": "2026-09",
+    "url": "https://view.news.eu.nasdaq.com/view?id=b66f211335b458261368a8b7822f9b6d8&lang=en&src=rss",
+    "file": "https://attachment.news.eu.nasdaq.com/ab1405f92bd6cc2188be74a7ad7c65b7e",
+    "release": "2026-10-05T12:34:21+02:00",
+    "sha": "c7ac02a8749923c679c9672a527dfd8d08abe5ad612ff5d8539dcaf961c9cf23",
+    "normalized": "95a1cc30c089acda12e271a83a0771af4e1a5e095b8ab8419a39bc8f2afcd67a"
+  },
+  {
+    "month": "2026-10",
+    "url": "https://view.news.eu.nasdaq.com/view?id=b90448e0b1fb5f823e91bccece27a741f&lang=en&src=rss",
+    "file": "https://attachment.news.eu.nasdaq.com/a6f9c9a0e54ce4831fe1642eebde0f184",
+    "release": "2026-11-03T09:26:53+01:00",
+    "sha": "f909af10bad89aa1c1d587b6ae3fe87f05a32e433b735fdf7ab607369c4fdb06",
+    "normalized": "a203fd966866978029adfdf3dd850f8e099a79902d7e1d2deac45110ed5f06c5"
+  },
+  {
+    "month": "2026-11",
+    "url": "https://view.news.eu.nasdaq.com/view?id=b505f7adc2dff473e44117f32a31dbbba&lang=en&src=notices",
+    "file": "https://attachment.news.eu.nasdaq.com/a51235e9db3f58ad89acdf01795852b9e",
+    "release": "2026-12-02T09:26:16+01:00",
+    "sha": "4f7f30f9246d1e2cb604c88aa9f43ec0c08f8556c1d930930b8c50bada124e0d",
+    "normalized": "6abb170dd9f4ce4b9c597365d90e4bcf436f5db75d5856ffed382d6093a2a588"
+  }
+]
