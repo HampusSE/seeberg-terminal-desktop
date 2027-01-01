@@ -2,47 +2,75 @@
 
 **Svenska** · [English](README.en.md)
 
-Sex av tio affärer går plus. Ändå förlorar du 400 kr. I Seeberg Terminal kan du spela upp en handelsdag och se vad som händer om du ändrar avgiften eller väntar lite längre med ett köp. Jag byggde appen för att följa Stockholmsbörsen och testa mina idéer med fiktiva pengar.
+I Seeberg Terminal 1.0 för Windows kan du följa Stockholmsbörsen och analysera bolag med din egen AI. Välj en regel före börsöppningen, jämför den med 9 999 andra och spela upp handelsdagen med fiktiva pengar.
 
-**[Prova på Windows](#prova-på-windows)** · [Så fungerar strategiprovet](docs/Signalprov.md) · [Avanza MCP](https://github.com/HampusSE/avanza-mcp)
+**[Hämta 1.0.0 för Windows x64](https://github.com/HampusSE/seeberg-terminal-desktop/releases/tag/v1.0.0)** · [Kom igång](#prova-på-windows) · [Bygg från källkod](#bygg-från-källkod) · [Avanza MCP](https://github.com/HampusSE/avanza-mcp)
 
-![Räkneexemplet i Seeberg Terminal visar tio affärer, sex vinster och ett netto på minus 400 kronor.](docs/rakneexempel.png)
+![Rörelsebevakning i Seeberg Terminal. Fem fiktiva aktier visas med kurshistorik, omsättning och utveckling sedan urvalet låstes.](docs/rorelsebevakning.png)
+
+*I [Rörelsebevakning](docs/Modelltest.md) följer du fem aktier som valdes före börsöppningen. Modellen kan avstå från att gissa riktningen. Alla bilder här visar fiktiva uppgifter.*
 
 ## Prova på Windows
 
-Version 1.0.0 kräver Windows x64 med WebView2. Installationsfilen är osignerad. Windows kan därför visa en varning.
+Du behöver Windows x64 med WebView2. Första övningen fungerar utan Avanza-konto, BankID eller AI.
 
-1. Hämta [Seeberg Terminal 1.0.0](https://github.com/HampusSE/seeberg-terminal-desktop/releases/download/v1.0.0/Seeberg-Terminal_1.0.0_x64-setup.exe) och [SHA256SUMS.txt](https://github.com/HampusSE/seeberg-terminal-desktop/releases/download/v1.0.0/SHA256SUMS.txt) från [samma release](https://github.com/HampusSE/seeberg-terminal-desktop/releases/tag/v1.0.0).
-2. Kör `Get-FileHash .\Seeberg-Terminal_1.0.0_x64-setup.exe` i PowerShell i nedladdningsmappen. Jämför hela SHA-256-värdet med filen. Installera bara om du litar på källan och värdena stämmer.
-3. Öppna **Seeberg Terminal**. Första gången får du tio påhittade affärer att experimentera med. Du behöver varken Avanza, AI eller några kurser för att börja.
+1. Hämta [installationsfilen för 1.0.0](https://github.com/HampusSE/seeberg-terminal-desktop/releases/download/v1.0.0/Seeberg-Terminal_1.0.0_x64-setup.exe) och [SHA256SUMS.txt](https://github.com/HampusSE/seeberg-terminal-desktop/releases/download/v1.0.0/SHA256SUMS.txt).
+2. Kör `Get-FileHash .\Seeberg-Terminal_1.0.0_x64-setup.exe` i PowerShell i nedladdningsmappen. Jämför hela SHA-256-värdet med textfilen.
+3. **Installationsfilen är osignerad.** Windows kan visa en varning. Installera bara om du litar på källan och värdena stämmer.
 
 ### Testa själv
 
-Varje affär börjar med 100 aktier à 100 kr. En vinst ger 2 % och en förlust kostar 4 %. Sex vinster ger 1 200 kr, fyra förluster kostar 1 600 kr.
+**Sex av tio affärer går plus. Ändå förlorar du 400 kr.** Första gången du öppnar appen får du testa tio affärer med 100 aktier à 100 kr per affär. Sex vinster på 2 % ger 1 200 kr. Fyra förluster på 4 % kostar 1 600 kr.
 
-- Höj **Antal uppgångar** från sex till sju. Nu ligger du **200 kr plus**.
-- Höj **Courtage per order** till 10 kr. Tio köp och tio försäljningar äter upp hela vinsten.
-- Välj **Återställ** för att börja om. Du hittar tillbaka under **Min dag → Räkneexempel**.
+Höj **Antal uppgångar** från sex till sju. Nu ligger du 200 kr plus. Sätt **Courtage per order** till 10 kr. Tio köp och tio försäljningar äter upp hela vinsten.
 
-Insatsen är densamma varje gång. Spread, skatt och prisglidning ingår inte i det här exemplet.
+<details>
+<summary>Visa räkneexemplet med alla tio affärer</summary>
+
+![Första övningen visar vinster och förluster i kronor samt reglage för antal uppgångar, kursrörelser och courtage.](docs/rakneexempel.png)
+
+Välj **Återställ** för att börja om. Du hittar tillbaka under **Min dag → Räkneexempel**. Insatsen är densamma varje gång. Spread, skatt och prisglidning ingår inte i övningen.
+
+</details>
 
 ## Vad visste jag när jag valde aktien?
 
-Det började med att jag byggde en [MCP-server för Avanza](https://github.com/HampusSE/avanza-mcp). Den gjorde det lätt att fråga en AI om ett bolag. Det jag saknade var ett sätt att följa upp svaret när det gått några dagar. Vilka nyheter fanns redan? Hur gammal var kursen? Hade tio olika strategier egentligen valt samma aktie?
+Det började med att jag byggde en [MCP-server för Avanza](https://github.com/HampusSE/avanza-mcp). Den gjorde det lätt att fråga en AI om ett bolag. Några dagar senare ville jag kunna gå tillbaka och se vilka uppgifter som låg bakom svaret.
 
-| Jag vill … | Börja här |
-| --- | --- |
-| Se vad som hänt sedan sist | Stjärnmärk aktier i **Marknad** och gå till [Min dag](docs/Analys.md#min-dag) med **Alt D**. |
-| Förstå en kursrörelse | Öppna [Nyheter](docs/Marknad.md) och jämför publiceringstid med när terminalen såg nyheten. |
-| Följa upp en idé | Skriv ned vad som skulle få dig att ändra uppfattning i [Idéjournal](docs/Ideer.md). |
-| Testa en regel i förväg | Välj **Strategier → Laboratorium → Nytt prov** och [lås regeln](docs/Signalprov.md) innan du ser utfallet. |
-| Se om det gick att mäta | I [Datakvalitet](docs/Datakvalitet.md) ser du vilka senare avslut som faktiskt fanns och vilka val som saknar underlag. |
+### När nådde nyheten mig?
 
-De 10 000 reglerna får samma marknadsbilder. Om flera regler väljer samma aktie vid samma tid kan de dela exakt samma prisrörelse. Därför visar terminalen även hur ofta reglerna skiljer sig åt.
+I exemplet höjer ett bolag sin prognos kl. 09.29.30. Terminalen får rubriken 30 sekunder senare. Det första avslutet vi ser efter nyheten gjordes 09.31, men kursen kom in först 09.46. Välj ett klockslag i [Nyheter → Händelsearkiv](docs/Analys.md#vad-visste-jag-då) och tryck **Visa då** för att se vad som var känt.
 
-![Återspelning i övningsläge med fiktiva uppgifter. Samma handelsdag jämförs med och utan courtage och med ändrad prisglidning.](docs/aterspelning.png)
+![Händelsearkivet visar en höjd prognos, publiceringstid, mottagningstid och kursrörelser efter fem och trettio minuter.](docs/handelsearkiv.png)
 
-*Återspelning av en simulerad dag med testdata.* När du har spelat in en egen dag kan du [ändra kostnader och väntetid](docs/Analys.md#spela-upp-en-handelsdag) utan att ändra det ursprungliga provet. En observerad kurs garanterar inget avslut.
+### Hur snabbt måste vinsten växa?
+
+Aktien kostar 101 kr och vinsten är 5 kr per aktie. Om du vill ha 8 % i årlig avkastning och räknar med P/E 15 om fem år behöver vinsten per aktie växa **14,6 % om året**. Kalkylen bortser från utdelningar, skatt och avgifter. I [Bolagsanalys → Värdering](docs/Analys.md#vad-kräver-dagens-kurs) kan du ändra antagandena och spara dem med din tes.
+
+![Tre värderingsscenarier med olika vinsttillväxt och slutligt P/E. Staplarna jämför nuvärdet i varje scenario med dagens kurs.](docs/vardering.png)
+
+### Hade jag gjort samma affärer utan courtage?
+
+I [Strategier → Laboratorium](docs/Signalprov.md) låser du en regel innan du ser utfallet. Sedan får alla 10 000 regler samma marknadsbilder. [Datakvalitet](docs/Datakvalitet.md) visar hur ofta de valde samma aktie och vilka val som gick att följa upp.
+
+Spela upp en inspelad dag och ändra en sak i taget. I exemplet blev det **fem köp med courtage och elva utan**. I appen kan du klicka på tiden under **Första skillnad** för att hoppa till beslutet som skilde dem åt, här kl. 09.37.
+
+![Avgifter, prisglidning och väntetid i en övning. Utan courtage blev det elva köp och tio försäljningar, med en position kvar.](docs/handelskostnader.png)
+
+<details>
+<summary>Visa hela återspelningen</summary>
+
+![Återspelning i övningsläge med tidslinje, fiktiv kassa, kostnader och uppföljning av signaler.](docs/aterspelning.png)
+
+Du kan [ändra kostnader och väntetid](docs/Analys.md#spela-upp-en-handelsdag) utan att ändra det ursprungliga provet. En observerad kurs garanterar inget avslut.
+
+</details>
+
+## Hitta rätt i appen
+
+- **[Min dag](docs/Analys.md#min-dag)** samlar nyheter, kursrörelser och kommande rapporter för aktier du stjärnmärkt i **Marknad**. Tryck **Alt D** för att komma dit.
+- **[Idéjournal](docs/Ideer.md)** låter dig skriva ned vad som skulle få dig att ändra uppfattning och följa upp det senare.
+- **[AI-chatt](docs/Windows.md#analysera-ett-bolag)** samlar underlag för ett bolag eller en jämförelse. Du kan granska källorna innan du skickar frågan.
 
 ## Välj vad du vill ansluta
 

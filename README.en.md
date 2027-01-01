@@ -2,49 +2,75 @@
 
 [Svenska](README.md) · **English**
 
-Six winning trades out of ten, and you're still down SEK 400. Seeberg Terminal lets you replay a trading day and see what changes if you adjust the fee or wait a little longer to buy. I built this Windows app to follow the Stockholm market and test my ideas with simulated money. The interface is in Swedish.
+Seeberg Terminal 1.0 for Windows lets you follow the Stockholm market and research companies with your own AI. Pick a rule before the market opens, compare it with 9,999 others and replay the trading day with simulated money. The interface is in Swedish.
 
-**[Try it on Windows](#try-it-on-windows)** · [How the experiment works, in Swedish](docs/Signalprov.md) · [Avanza MCP](https://github.com/HampusSE/avanza-mcp)
+**[Download 1.0.0 for Windows x64](https://github.com/HampusSE/seeberg-terminal-desktop/releases/tag/v1.0.0)** · [Get started](#try-it-on-windows) · [Build from source](#build-from-source) · [Avanza MCP](https://github.com/HampusSE/avanza-mcp)
 
-![Ten simulated trades in Seeberg Terminal, with six wins and a net loss of SEK 400.](docs/rakneexempel.png)
+![Seeberg Terminal tracks five fictional stocks with price histories, turnover and performance since the selection was locked.](docs/rorelsebevakning.png)
+
+*[Rörelsebevakning](docs/Modelltest.md) tracks five stocks picked before the market opened. The model can abstain from predicting direction. All screenshots use fictional data. The linked guides are in Swedish.*
 
 ## Try it on Windows
 
-Version 1.0.0 requires 64-bit Windows with WebView2. The installer is unsigned, so Windows may display a warning.
+You’ll need 64-bit Windows with WebView2. You can try the first exercise without an Avanza account, BankID or an AI provider.
 
-1. Download [Seeberg Terminal 1.0.0](https://github.com/HampusSE/seeberg-terminal-desktop/releases/download/v1.0.0/Seeberg-Terminal_1.0.0_x64-setup.exe) and [SHA256SUMS.txt](https://github.com/HampusSE/seeberg-terminal-desktop/releases/download/v1.0.0/SHA256SUMS.txt) from the [same release](https://github.com/HampusSE/seeberg-terminal-desktop/releases/tag/v1.0.0).
-2. In your downloads folder, run `Get-FileHash .\Seeberg-Terminal_1.0.0_x64-setup.exe` in PowerShell. Compare the entire SHA-256 value with the one in the text file. Only install if you trust the source and the values match.
-3. Open **Seeberg Terminal**. The first screen gives you ten fictional trades. You can try it without a brokerage account, an AI provider or market data.
+1. Download the [1.0.0 installer](https://github.com/HampusSE/seeberg-terminal-desktop/releases/download/v1.0.0/Seeberg-Terminal_1.0.0_x64-setup.exe) and [SHA256SUMS.txt](https://github.com/HampusSE/seeberg-terminal-desktop/releases/download/v1.0.0/SHA256SUMS.txt).
+2. In your downloads folder, run `Get-FileHash .\Seeberg-Terminal_1.0.0_x64-setup.exe` in PowerShell. Compare the entire SHA-256 value with the one in the text file.
+3. **The installer is unsigned.** Windows may display a warning. Only install if you trust the source and the values match.
 
 ### Try the numbers
 
-Each trade starts with 100 shares at SEK 100 each. A win makes 2% and a loss costs 4%. Six wins earn SEK 1,200. Four losses cost SEK 1,600.
+**Six winning trades out of ten, and you’re still down SEK 400.** The first screen gives you ten trades of 100 shares each at SEK 100 per share. Six wins at 2% earn SEK 1,200. Four losses at 4% cost SEK 1,600.
 
-- Move **Antal uppgångar** from six wins to seven. You're now **up SEK 200**.
-- Set **Courtage per order** to SEK 10. Ten buys and ten sells use up the entire profit.
-- Choose **Återställ** to reset. Return any time via **Min dag → Räkneexempel**.
+Move **Antal uppgångar** from six wins to seven. Now you’re up SEK 200. Set **Courtage per order** to SEK 10. Ten buys and ten sells use up the entire profit.
 
-The investment per trade is fixed. This example excludes spread, tax and slippage.
+<details>
+<summary>Show all ten trades in the opening exercise</summary>
+
+![The opening exercise shows each gain and loss in SEK, with controls for win count, price changes and commission.](docs/rakneexempel.png)
+
+Select **Återställ** to reset. Return any time via **Min dag → Räkneexempel**. Each trade starts with the same amount. This exercise excludes spread, tax and slippage.
+
+</details>
 
 ## What did I know when I picked that stock?
 
-I started by building an [MCP server for Avanza](https://github.com/HampusSE/avanza-mcp). It made it easy to ask an AI about a company. What I missed was a way to check the answer a few days later. Which headlines were available then? How old was the quote? Had ten strategies picked the same stock?
+I started by building an [MCP server for Avanza](https://github.com/HampusSE/avanza-mcp). It made it easy to ask an AI about a company. A few days later, I wanted to go back and check what information the answer was based on.
 
-The linked guides below are in Swedish.
+### When did the news reach me?
 
-| I want to … | Start here |
-| --- | --- |
-| Catch up since my last visit | Star stocks in **Marknad** and press **Alt D** for [Min dag](docs/Analys.md#min-dag). |
-| Investigate a price move | In [Nyheter](docs/Marknad.md), compare publication time with when the app first saw the item. |
-| Follow up on an idea | Write down what would change your mind in [Idéjournal](docs/Ideer.md). |
-| Test a rule prospectively | Choose **Strategier → Laboratorium → Nytt prov** and [lock your rule](docs/Signalprov.md) before you see the outcome. |
-| Check the evidence | [Datakvalitet](docs/Datakvalitet.md) shows which later trades were observed and which selections lack data. |
+In this example, a company raises its guidance at 09:29:30. The headline reaches the app 30 seconds later. The first trade we see after the news took place at 09:31, but the price only came through at 09:46. Pick a time in [Nyheter → Händelsearkiv](docs/Analys.md#vad-visste-jag-då) and select **Visa då** to see what had arrived by then.
 
-All 10,000 rules see the same market snapshots. Several rules picking the same stock at the same time may share exactly the same price move. The app also measures how often the rules actually disagree.
+![The event archive shows a guidance revision, its publication and arrival times, and price changes after five and thirty minutes.](docs/handelsearkiv.png)
 
-![Practice replay using synthetic data, comparing the same day with and without commission and with different slippage assumptions.](docs/aterspelning.png)
+### How fast would earnings need to grow?
 
-*Replay of a simulated day with test data.* Once you've recorded a day, [vary costs and delays](docs/Analys.md#spela-upp-en-handelsdag) without changing the original experiment. Observing a price doesn't guarantee you could have traded at it.
+A share costs SEK 101 and earns SEK 5. Assume an 8% annual required return and a P/E of 15 in five years. Earnings per share would need to grow **14.6% a year**. This calculation excludes dividends, tax and fees. In [Bolagsanalys → Värdering](docs/Analys.md#vad-kräver-dagens-kurs), adjust the assumptions and save them with your investment thesis.
+
+![Three earnings growth and exit P/E scenarios. The bars compare the present value of each scenario with today’s share price.](docs/vardering.png)
+
+### Would I have made the same trades without commission?
+
+In [Strategier → Laboratorium](docs/Signalprov.md), lock in a rule before you see the outcome. All 10,000 rules then see the same market snapshots. [Datakvalitet](docs/Datakvalitet.md) shows how often they picked the same stock and which picks had enough data to measure.
+
+Replay a recorded day and change one assumption at a time. In this example, the simulation made **five buys with commission and eleven without**. In the app, select the time under **Första skillnad** to jump to the first decision where the two runs diverged, here at 09:37.
+
+![Commission, slippage and delay scenarios. The run without commission made eleven buys and ten sells, leaving one position open.](docs/handelskostnader.png)
+
+<details>
+<summary>Show the full replay</summary>
+
+![Practice replay with a timeline, simulated cash balance, costs and outcomes for individual signals.](docs/aterspelning.png)
+
+You can [vary costs and delays](docs/Analys.md#spela-upp-en-handelsdag) without changing the original experiment. Observing a price doesn’t guarantee you could have traded at it.
+
+</details>
+
+## Find your way around
+
+- **[Min dag](docs/Analys.md#min-dag)** brings together headlines, price moves and upcoming reports for stocks you star in **Marknad**. Press **Alt D** to open it.
+- **[Idéjournal](docs/Ideer.md)** lets you record what would change your mind and follow up later.
+- **[AI-chatt](docs/Windows.md#analysera-ett-bolag)** gathers material on a company or a comparison. Review the sources before sending your question.
 
 ## Choose what to connect
 
