@@ -4,7 +4,7 @@ import { z } from "zod";
 import { brief } from "./engine.mjs";
 import { stocks, overview } from "./public/market.mjs";
 export function reader(port = Number(process.env.PORT || 4371)) {
-  const server = new McpServer({ name: "seeberg-terminal-demo", version: "0.20.0" });
+  const server = new McpServer({ name: "seeberg-terminal-demo", version: "1.0.0" });
   const tool = (name, description, schema, fn) =>
     server.registerTool(
       name,

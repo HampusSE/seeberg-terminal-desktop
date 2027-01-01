@@ -19,8 +19,13 @@ test("Both guides match the desktop, installer and source versions", () => {
   const { version } = manifest("src-tauri/tauri.conf.json");
   for (const dir of ["", "desktop/"]) {
     assert.equal(manifest(dir + "package.json").version, version);
+    assert.equal(manifest(dir + "package.json").license, "MIT");
+    assert.equal(manifest(dir + "package-lock.json").packages[""].license, "MIT");
     assert.equal(manifest(dir + "package-lock.json").packages[""].version, version);
   }
+  assert.ok(read("mcp.mjs").includes('version: "' + version + '"'));
+  assert.match(read("src-tauri/Cargo.toml"), /^license = "MIT"$/m);
+  assert.match(read("LICENSE"), /^MIT License\r?\n/);
   assert.equal(read("src-tauri/Cargo.toml").match(/^version = "(.+)"$/m)[1], version);
   assert.equal(
     read("src-tauri/Cargo.lock").match(/name = "seeberg-terminal"\r?\nversion = "(.+)"/)[1],
@@ -28,7 +33,11 @@ test("Both guides match the desktop, installer and source versions", () => {
   );
   for (const file of docs.slice(0, 2)) {
     const text = read(file);
-    assert.ok(text.includes("Seeberg-Terminal_" + version + "_x64-setup.exe"), file);
+    const release =
+      "https://github.com/HampusSE/seeberg-terminal-desktop/releases/download/v" + version + "/";
+    assert.ok(text.includes(release + "Seeberg-Terminal_" + version + "_x64-setup.exe"), file);
+    assert.ok(text.includes(release + "SHA256SUMS.txt"), file);
+    assert.ok(text.includes("](LICENSE)"), file);
     assert.ok(text.includes(manifest("src-tauri/tauri.conf.json").identifier), file);
     for (const script of [
       "npm ci --ignore-scripts",

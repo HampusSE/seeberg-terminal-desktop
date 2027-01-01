@@ -10,10 +10,10 @@ Sex av tio affärer går plus. Ändå förlorar du 400 kr. I Seeberg Terminal ka
 
 ## Prova på Windows
 
-För Windows x64 med WebView2. Appen är under utveckling och den här förhandsversionen är osignerad.
+Version 1.0.0 kräver Windows x64 med WebView2. Installationsfilen är osignerad. Windows kan därför visa en varning.
 
-1. Öppna [Releases](https://github.com/HampusSE/seeberg-terminal-desktop/releases) och hämta installationsfilen som slutar på `x64-setup.exe` tillsammans med `SHA256SUMS.txt`. Saknas en publicerad version kan du [bygga från källkod](#bygg-från-källkod).
-2. Kör `Get-FileHash .\Seeberg-Terminal_0.20.0_x64-setup.exe` i PowerShell i nedladdningsmappen. Jämför hela SHA-256-värdet med filen. Installera bara om du litar på källan och värdena stämmer.
+1. Hämta [Seeberg Terminal 1.0.0](https://github.com/HampusSE/seeberg-terminal-desktop/releases/download/v1.0.0/Seeberg-Terminal_1.0.0_x64-setup.exe) och [SHA256SUMS.txt](https://github.com/HampusSE/seeberg-terminal-desktop/releases/download/v1.0.0/SHA256SUMS.txt) från [samma release](https://github.com/HampusSE/seeberg-terminal-desktop/releases/tag/v1.0.0).
+2. Kör `Get-FileHash .\Seeberg-Terminal_1.0.0_x64-setup.exe` i PowerShell i nedladdningsmappen. Jämför hela SHA-256-värdet med filen. Installera bara om du litar på källan och värdena stämmer.
 3. Öppna **Seeberg Terminal**. Första gången får du tio påhittade affärer att experimentera med. Du behöver varken Avanza, AI eller några kurser för att börja.
 
 ### Testa själv
@@ -68,3 +68,7 @@ npm --prefix desktop run windows
 ```
 
 Installationsfilen hamnar normalt i `src-tauri\target\release\bundle\nsis`. Se [Windows-guiden](docs/Windows.md#kontrollera-en-ny-version) för paketeringsprov, gränssnittstester och det längre provet med 20 fiktiva handelsdagar.
+
+## Licens
+
+Seeberg Terminals egen kod har [MIT-licens](LICENSE). Behåll upphovsrätts- och licenstexten om du delar koden vidare. Beroenden har egna licenser som följer med i mappen `runtime`. Rättigheter till marknadsdata, nyheter och externa tjänster ingår inte.

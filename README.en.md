@@ -10,10 +10,10 @@ Six winning trades out of ten, and you're still down SEK 400. Seeberg Terminal l
 
 ## Try it on Windows
 
-For 64-bit Windows with WebView2. This preview is unsigned and still in development.
+Version 1.0.0 requires 64-bit Windows with WebView2. The installer is unsigned, so Windows may display a warning.
 
-1. Open [Releases](https://github.com/HampusSE/seeberg-terminal-desktop/releases) and download the installer ending in `x64-setup.exe` and `SHA256SUMS.txt`. If no release is available yet, [build from source](#build-from-source).
-2. In your downloads folder, run `Get-FileHash .\Seeberg-Terminal_0.20.0_x64-setup.exe` in PowerShell. Compare the entire SHA-256 value with the one in the text file. Only install if you trust the source and the values match.
+1. Download [Seeberg Terminal 1.0.0](https://github.com/HampusSE/seeberg-terminal-desktop/releases/download/v1.0.0/Seeberg-Terminal_1.0.0_x64-setup.exe) and [SHA256SUMS.txt](https://github.com/HampusSE/seeberg-terminal-desktop/releases/download/v1.0.0/SHA256SUMS.txt) from the [same release](https://github.com/HampusSE/seeberg-terminal-desktop/releases/tag/v1.0.0).
+2. In your downloads folder, run `Get-FileHash .\Seeberg-Terminal_1.0.0_x64-setup.exe` in PowerShell. Compare the entire SHA-256 value with the one in the text file. Only install if you trust the source and the values match.
 3. Open **Seeberg Terminal**. The first screen gives you ten fictional trades. You can try it without a brokerage account, an AI provider or market data.
 
 ### Try the numbers
@@ -70,3 +70,7 @@ npm --prefix desktop run windows
 ```
 
 The installer normally lands in `src-tauri\target\release\bundle\nsis`. See the [Windows guide](docs/Windows.md#kontrollera-en-ny-version) for packaging checks, UI tests and the longer test covering 20 synthetic trading days.
+
+## License
+
+Seeberg Terminal’s own code is available under the [MIT License](LICENSE). Keep the copyright and license notices when redistributing it. Dependencies have their own licenses in the installed `runtime` folder. Rights to market data, news and external services are separate.

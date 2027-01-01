@@ -1,8 +1,9 @@
 [package]
 name = "seeberg-terminal"
-version = "0.20.0"
+version = "1.0.0"
 description = "Seeberg Terminal"
 edition = "2021"
+license = "MIT"
 publish = false
 
 [build-dependencies]

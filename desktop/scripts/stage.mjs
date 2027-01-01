@@ -28,7 +28,7 @@ if (
 )
   throw Error("Instrumentlistorna skiljer sig.");
 const src =
-  "desktop-host.mjs server.mjs briefing.mjs outlook-store.mjs outlook.mjs outlook-model.json pulse.mjs plan-store.mjs stockholm.mjs scan.mjs speed.mjs hub.mjs bank-link.mjs bank-pages.mjs embedded.mjs day-run.mjs active.mjs minutes.mjs engine.mjs simulation.mjs market-link.mjs monitor.mjs trial.mjs forward.mjs momentum.mjs archive.mjs breadth.mjs nasdaq.json filings.mjs radar.mjs intraday.mjs ideas.mjs evidence.mjs sources.mjs providers.mjs chat.mjs chat-job.mjs analysis-kit.mjs chat-scope.mjs market-chat.mjs research.mjs package.json package-lock.json".split(
+  "LICENSE desktop-host.mjs server.mjs briefing.mjs outlook-store.mjs outlook.mjs outlook-model.json pulse.mjs plan-store.mjs stockholm.mjs scan.mjs speed.mjs hub.mjs bank-link.mjs bank-pages.mjs embedded.mjs day-run.mjs active.mjs minutes.mjs engine.mjs simulation.mjs market-link.mjs monitor.mjs trial.mjs forward.mjs momentum.mjs archive.mjs breadth.mjs nasdaq.json filings.mjs radar.mjs intraday.mjs ideas.mjs evidence.mjs sources.mjs providers.mjs chat.mjs chat-job.mjs analysis-kit.mjs chat-scope.mjs market-chat.mjs research.mjs package.json package-lock.json".split(
     " ",
   );
 src.push("strategy-lab.mjs", "signal-window.mjs", "lab-breadth.mjs");
